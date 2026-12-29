@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="theme-color" content="#07080c">
+<meta name="description" content="双色球 2026 年度数据盘点：6 个奖级中奖概率、150 期开奖号码与每期一注随机挑战，开奖后逐期核验。仅供娱乐与概率科普。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="双色球 2026 年度盘点 · 每期一注挑战">
+<meta property="og:description" content="6 个奖级中奖概率、150 期开奖号码与每期一注随机挑战，开奖后逐期核验。仅供娱乐。">
+<meta property="og:image" content="cover.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="cover.svg">
+<title>双色球 2026 年度数据盘点 &amp; 每期一注挑战</title>
+<style>
+:root{
+  --bg:#07080c; --panel:rgba(255,255,255,.035); --panel2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.055);
+  --text:#f3eee4; --muted:#9aa1ae; --dim:#6f7684;
+  --gold:#f5c66b; --gold2:#ffdf9e; --red:#e23a3f; --red2:#ff7062; --blue:#3f8cff;
+  --green:#4ecb8f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); background:var(--bg);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, rgba(190,36,48,.30), transparent 62%),
+    radial-gradient(900px 520px at 92% -4%, rgba(245,198,107,.11), transparent 58%),
+    radial-gradient(800px 600px at 50% 110%, rgba(63,140,255,.07), transparent 60%);
+}
+.wrap{max-width:1160px; margin:0 auto; padding:0 24px}
+a{color:var(--gold); text-decoration:none}
+code{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.88em; background:rgba(255,255,255,.07); padding:2px 6px; border-radius:5px; color:#e9d9b6}
+
+/* ---------- header ---------- */
+.top{padding:54px 0 26px}
+.eyebrow{font-size:12px; letter-spacing:.22em; color:var(--gold); font-weight:600; text-transform:uppercase}
+h1{font-size:clamp(30px,4.4vw,48px); line-height:1.18; margin:14px 0 14px; font-weight:800; letter-spacing:-.01em}
+h1 .gold{background:linear-gradient(120deg,#ffe3a8,#f5c66b 55%,#e7a844); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lede{max-width:820px; color:#c9c2b5; font-size:15.5px; margin:0 0 18px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{font-size:12.5px; color:#cfc7b8; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.03)}
+.chip b{color:var(--gold2); font-weight:600}
+.notice{margin-top:16px; font-size:12.5px; color:#d6b9a6; background:rgba(226,58,63,.10); border:1px solid rgba(226,58,63,.28); border-radius:10px; padding:9px 14px; display:inline-block}
+
+/* ---------- glass card ---------- */
+.card{background:var(--panel); border:1px solid var(--line); border-radius:20px; backdrop-filter:blur(6px)}
+
+/* ---------- hero challenge ---------- */
+.hero{margin-top:8px; display:grid; grid-template-columns:1.02fr .98fr; overflow:hidden; position:relative;
+  background:linear-gradient(135deg, rgba(170,28,40,.34), rgba(255,255,255,.03) 52%, rgba(245,198,107,.07));
+  border:1px solid rgba(245,198,107,.22); box-shadow:0 24px 70px -30px rgba(226,58,63,.5)}
+.hero-left{padding:26px 28px 24px; border-right:1px dashed rgba(255,255,255,.14); position:relative}
+.hero-right{padding:26px 28px 24px}
+.hero-kicker{display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.14em; color:var(--gold); font-weight:600}
+.hero-kicker i{width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(78,203,143,.15); display:inline-block}
+.hero-title{font-size:19px; font-weight:700; margin:10px 0 4px}
+.hero-sub{font-size:13px; color:var(--muted); margin-bottom:20px}
+.balls{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.ball{width:46px; height:46px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:18px; color:#fff; flex:none; position:relative; letter-spacing:.02em;
+  text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ball.red{background:radial-gradient(circle at 32% 26%, #ff9a83, #e0232b 56%, #8f0c14); box-shadow:inset 0 -4px 8px rgba(0,0,0,.32), inset 0 2px 4px rgba(255,255,255,.28), 0 8px 18px -6px rgba(226,58,63,.55)}
+.ball.blue{background:radial-gradient(circle at 32% 26%, #8fc4ff, #2a6fe8 56%, #123c98); box-shadow:inset 0 -4px 8px rgba(0,0,0,.32), inset 0 2px 4px rgba(255,255,255,.28), 0 8px 18px -6px rgba(63,140,255,.55)}
+.ball.sm{width:27px; height:27px; font-size:11.5px; box-shadow:inset 0 -2px 4px rgba(0,0,0,.3), inset 0 1px 2px rgba(255,255,255,.25)}
+.ball-sep{width:1px; height:28px; background:rgba(255,255,255,.22); margin:0 4px}
+.ticket-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+.ticket-meta span{font-size:12px; color:#cfc7b8; background:rgba(255,255,255,.05); border:1px solid var(--line2); padding:4px 10px; border-radius:8px}
+.odds-row{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px}
+.odds{background:rgba(0,0,0,.22); border:1px solid var(--line2); border-radius:12px; padding:10px 12px}
+.odds small{display:block; font-size:11px; color:var(--dim); letter-spacing:.04em}
+.odds b{display:block; font-size:15px; color:var(--gold2); margin-top:2px; font-weight:700}
+.odds em{display:block; font-style:normal; font-size:11px; color:var(--muted)}
+
+.game-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
+.game-head h2{font-size:15px; margin:0; font-weight:700; letter-spacing:.02em}
+.game-head span{font-size:11.5px; color:var(--dim)}
+.btns{display:flex; flex-wrap:wrap; gap:9px}
+.btn{cursor:pointer; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--text);
+  font-family:inherit; font-size:13.5px; font-weight:600; padding:10px 16px; border-radius:11px; transition:.16s ease}
+.btn:hover{background:rgba(255,255,255,.10); transform:translateY(-1px)}
+.btn:disabled{opacity:.5; cursor:default; transform:none}
+.btn.primary{background:linear-gradient(120deg,#ffe0a0,#f0b755); color:#2a1a05; border-color:transparent; box-shadow:0 10px 24px -10px rgba(245,198,107,.65)}
+.btn.primary:hover{filter:brightness(1.05)}
+.sim-out{margin-top:14px; min-height:168px; border:1px dashed rgba(255,255,255,.14); border-radius:14px; padding:14px 16px; background:rgba(0,0,0,.18); display:flex; flex-direction:column; justify-content:center; gap:10px}
+.sim-hint{font-size:13px; color:var(--muted)}
+.sim-tag{font-size:11.5px; letter-spacing:.08em; color:var(--dim)}
+.sim-note{font-size:11.5px; color:var(--dim)}
+.verdict{display:flex; align-items:baseline; gap:12px; font-size:15px; padding-top:2px}
+.verdict.win b{color:var(--gold2)}
+.verdict.win span{color:var(--gold); font-weight:700}
+.verdict.lose b{color:#c8c0b3}
+.verdict.lose span{color:var(--dim); font-size:12.5px}
+@keyframes pop{0%{transform:scale(.3) translateY(8px); opacity:0} 70%{transform:scale(1.12)} 100%{transform:scale(1); opacity:1}}
+.ball.pop{animation:pop .38s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes fadeUp{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+.fade-up{animation:fadeUp .35s ease both}
+.sim-table{width:100%; border-collapse:collapse; font-size:12.5px}
+.sim-table th{text-align:left; color:var(--dim); font-weight:500; padding:4px 6px; border-bottom:1px solid var(--line2)}
+.sim-table td{padding:4px 6px; border-bottom:1px solid rgba(255,255,255,.04)}
+.sim-table td.num{text-align:right; font-weight:600}
+.sim-table .zero{color:var(--dim); font-weight:400}
+.sim-table .has{color:var(--gold2)}
+
+/* ---------- sections ---------- */
+section{padding:34px 0 6px}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:16px}
+.sec-head h2{font-size:22px; margin:0; font-weight:700; letter-spacing:.01em}
+.sec-head h2 i{font-style:normal; color:var(--gold); margin-right:8px; font-weight:600; font-size:14px; letter-spacing:.08em; vertical-align:2px}
+.sec-head p{margin:0; font-size:12.5px; color:var(--dim)}
+.sec-note{font-size:12.5px; color:var(--dim); margin:12px 2px 0}
+
+/* ---------- stats ---------- */
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.stat{padding:18px 20px 16px; background:var(--panel); border:1px solid var(--line); border-radius:16px}
+.stat-label{font-size:12px; color:var(--muted); letter-spacing:.05em}
+.stat-value{font-size:30px; font-weight:800; letter-spacing:-.01em; margin:4px 0 2px; color:#fbf6ec}
+.stat-value span{font-size:13px; font-weight:600; color:var(--muted); margin-left:4px; letter-spacing:0}
+.stat-sub{font-size:12px; color:var(--dim)}
+
+/* ---------- tier table ---------- */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:18px; background:var(--panel)}
+.tier-table{width:100%; border-collapse:collapse; font-size:13.5px; min-width:820px}
+.tier-table th{font-size:11.5px; color:var(--dim); font-weight:600; text-align:left; letter-spacing:.06em; padding:13px 16px; border-bottom:1px solid var(--line2); white-space:nowrap}
+.tier-table td{padding:14px 16px; border-bottom:1px solid var(--line2); vertical-align:middle}
+.tier-table tr:last-child td{border-bottom:none}
+.tier-table tr.total td{background:rgba(245,198,107,.06); font-weight:600}
+.tier-badge{display:inline-block; padding:4px 10px; border-radius:8px; font-weight:700; font-size:12.5px; white-space:nowrap; border:1px solid transparent}
+.t1{color:#2a1a05; background:linear-gradient(120deg,#ffe3a8,#f0b755)}
+.t2{color:#dfe6f2; background:rgba(190,205,230,.14); border-color:rgba(190,205,230,.25)}
+.t3{color:#f0c9a4; background:rgba(214,130,70,.13); border-color:rgba(214,130,70,.25)}
+.t4,.t5,.t6{color:#c5ccd8; background:rgba(255,255,255,.05); border-color:var(--line)}
+.tier-table .cond{color:#cfc9be; font-size:13px}
+.tier-table .num{text-align:right; white-space:nowrap; font-weight:600; color:#ece6db}
+.tier-table th.num{text-align:right}
+.tier-table .num small{display:block; font-weight:400; font-size:10.5px; color:var(--dim); margin-top:2px}
+.ev{color:var(--gold2)!important}
+.prob-cell{min-width:190px}
+.prob-main{font-weight:700; font-size:13.5px; color:#fbf6ec; white-space:nowrap}
+.prob-sub{font-size:11.5px; color:var(--muted); margin-top:1px}
+.pbar{height:4px; border-radius:4px; background:rgba(255,255,255,.07); margin-top:7px; overflow:hidden; max-width:180px}
+.pbar i{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,#e23a3f,#f5c66b)}
+
+/* ---------- calibration ---------- */
+.calib{padding:6px 20px; border:1px solid var(--line); border-radius:18px; background:var(--panel)}
+.calib-row{display:grid; grid-template-columns:78px 1fr 1fr 1.4fr 60px; align-items:center; gap:14px; padding:15px 0; border-bottom:1px solid var(--line2)}
+.calib-row:last-child{border-bottom:none}
+.calib-name{font-weight:700; color:var(--gold2)}
+.calib-num span{display:block; font-size:11px; color:var(--dim)}
+.calib-num b{font-size:19px; font-weight:700}
+.calib-num em{font-style:normal; font-size:11px; color:var(--muted); margin-left:3px}
+.calib-bar{height:7px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden}
+.calib-bar i{display:block; height:100%; background:linear-gradient(90deg,#e23a3f,#ff9a6a)}
+.calib-bar i.blue{background:linear-gradient(90deg,#2a6fe8,#7fb6ff)}
+.calib-ratio{font-weight:700; text-align:right; color:#fbf6ec}
+
+/* ---------- heatmap ---------- */
+.heat-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.heat-card{padding:20px 20px 18px; background:var(--panel); border:1px solid var(--line); border-radius:18px}
+.heat-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px}
+.heat-head h3{margin:0; font-size:15px; font-weight:700}
+.heat-head span{font-size:11.5px; color:var(--dim)}
+.hgrid{display:grid; gap:6px}
+.hgrid.red{grid-template-columns:repeat(11,1fr)}
+.hgrid.blue{grid-template-columns:repeat(8,1fr)}
+.hcell{border-radius:8px; padding:6px 2px 5px; text-align:center; border:1px solid rgba(255,255,255,.06); min-width:0}
+.hcell b{display:block; font-size:13px; font-weight:700; color:#fff}
+.hcell span{display:block; font-size:9.5px; color:rgba(255,255,255,.72); line-height:1.2}
+.heat-foot{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:13px; font-size:12px; color:var(--muted); align-items:center}
+.mini-tag{display:inline-flex; align-items:center; gap:5px; font-weight:700; color:#ffb3a8; background:rgba(226,58,63,.14); border:1px solid rgba(226,58,63,.25); border-radius:7px; padding:1px 7px; margin-right:4px}
+.mini-tag em{font-style:normal; font-weight:500; font-size:10.5px; opacity:.8}
+.mini-tag.cold{color:#b9c2d0; background:rgba(255,255,255,.05); border-color:var(--line)}
+.mini-tag.blue-t{color:#a9cbff; background:rgba(63,140,255,.15); border-color:rgba(63,140,255,.3)}
+.mini-tag.blue-c{color:#b9c2d0; background:rgba(255,255,255,.05); border-color:var(--line)}
+
+/* ---------- draw table ---------- */
+.draw-scroll{max-height:580px; overflow:auto; border:1px solid var(--line); border-radius:18px; background:var(--panel)}
+.draw-table{width:100%; border-collapse:collapse; font-size:13px; min-width:760px}
+.draw-table thead th{position:sticky; top:0; z-index:2; background:#13151d; color:var(--dim); font-size:11.5px; font-weight:600; letter-spacing:.05em; text-align:left; padding:11px 16px; border-bottom:1px solid var(--line); white-space:nowrap}
+.draw-table td{padding:8px 16px; border-bottom:1px solid rgba(255,255,255,.042); vertical-align:middle}
+.draw-table tr:hover td{background:rgba(245,198,107,.045)}
+.draw-table td.issue{font-weight:700; color:var(--gold2); letter-spacing:.02em}
+.draw-table td.date{color:var(--muted); white-space:nowrap; font-size:12.5px}
+.draw-table td.prize-col{white-space:nowrap; font-weight:600; color:#e6e0d5; font-size:12.5px}
+.draw-table td.prize-col small{color:var(--dim); font-weight:400; margin-left:6px; font-size:11.5px}
+.draw-table .void{color:var(--dim); font-weight:400}
+.draw-table tr.win td{background:rgba(245,198,107,.05)}
+.draw-table td.hits{white-space:nowrap; color:#cfc9be; font-size:12.5px}
+.ledger-scroll{max-height:none}
+.tier-badge.t0{color:var(--muted); background:rgba(255,255,255,.05); border-color:var(--line)}
+.mini-balls{display:flex; align-items:center; gap:4px; flex-wrap:nowrap}
+.mini-balls .ball-sep{height:18px; margin:0 1px}
+.mini-tag-inline{font-weight:700}
+
+/* ---------- backtest ---------- */
+.bt-card{padding:22px 24px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(140deg, rgba(78,203,143,.07), rgba(255,255,255,.03) 45%)}
+.bt-top{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px}
+.bt-num small{display:block; font-size:11.5px; color:var(--dim); letter-spacing:.03em}
+.bt-num b{display:block; font-size:24px; font-weight:800; margin-top:2px; color:#fbf6ec}
+.bt-num b.gold{color:var(--gold2)}
+.bt-num b.green{color:var(--green)}
+.bt-num em{font-style:normal; font-size:11.5px; color:var(--muted)}
+.bt-chips{display:flex; flex-wrap:wrap; gap:8px}
+.hit-chip{font-size:12px; padding:5px 10px; border-radius:8px; background:rgba(255,255,255,.05); border:1px solid var(--line2); color:#cfc7b8}
+.hit-chip b{color:var(--gold2); margin-right:4px; font-weight:600}
+.hit-chip.t5{background:rgba(245,198,107,.10); border-color:rgba(245,198,107,.30); color:#f2dfb8}
+.hit-chip.t5 b{color:var(--gold)}
+
+/* ---------- real strip ---------- */
+.real-strip{margin-top:14px; border-radius:16px; border:1px solid var(--line); padding:15px 18px; background:rgba(255,255,255,.03)}
+.real-strip.pending{border-style:dashed}
+.real-strip.done{background:rgba(78,203,143,.07); border-color:rgba(78,203,143,.3)}
+.real-head{display:flex; align-items:center; gap:9px; font-size:12.5px; color:#d7d0c3; font-weight:600}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(245,198,107,.14); display:inline-block; flex:none}
+.dot.ok{background:var(--green); box-shadow:0 0 0 4px rgba(78,203,143,.16)}
+.real-body{display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin-top:11px}
+.real-label{font-size:11.5px; color:var(--dim)}
+.countdown{font-size:19px; font-weight:700; color:var(--gold2); letter-spacing:.02em}
+.real-note{font-size:12px; color:var(--dim); flex-basis:100%}
+.real-verdict{display:flex; align-items:baseline; gap:10px}
+.real-verdict.win b{color:var(--gold2); font-size:16px}
+.real-verdict.win span{color:var(--gold); font-weight:700}
+.real-verdict.lose b{color:#cfc7b8}
+.real-verdict.lose span{font-size:12.5px; color:var(--dim)}
+
+/* ---------- method ---------- */
+.method-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.method{padding:20px 20px 18px; background:var(--panel); border:1px solid var(--line); border-radius:16px}
+.method h3{margin:0 0 8px; font-size:14px; font-weight:700; color:var(--gold2)}
+.method p{margin:0; font-size:12.8px; color:#c3bccf; color:#c6c0b6}
+.method p + p{margin-top:8px}
+.formula{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:12px; color:#e9d9b6; background:rgba(0,0,0,.28); border:1px solid var(--line2); border-radius:8px; padding:8px 10px; margin:8px 0; overflow-x:auto; white-space:nowrap}
+.disclaimer{margin:26px 0 0; padding:16px 20px; border-radius:14px; border:1px solid rgba(226,58,63,.26); background:rgba(226,58,63,.08); font-size:12.5px; color:#dcbdb0}
+.disclaimer b{color:#ffd2bf}
+footer{padding:26px 0 46px; color:var(--dim); font-size:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+html,body{overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+section{scroll-margin-top:56px}
+.toc{position:sticky; top:0; z-index:30; display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -24px 12px; padding:8px 24px; background:rgba(7,8,12,.84); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line2)}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none; font-size:12px; color:#d3cbbd; padding:5px 12px; border-radius:999px; border:1px solid var(--line2); background:rgba(255,255,255,.035); white-space:nowrap; text-decoration:none}
+.toc a:active{background:rgba(245,198,107,.2); color:var(--gold2)}
+
+@media (max-width: 920px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{border-right:none; border-bottom:1px dashed rgba(255,255,255,.14)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .heat-grid{grid-template-columns:1fr}
+  .method-grid{grid-template-columns:1fr}
+  .bt-top{grid-template-columns:repeat(3,1fr)}
+  .calib-row{grid-template-columns:64px 1fr 1fr 56px}
+  .calib-bar{display:none}
+}
+@media (max-width: 620px){
+  .wrap{padding:0 14px}
+  .top{padding:26px 0 14px}
+  .eyebrow{font-size:10px; letter-spacing:.13em; line-height:1.5}
+  h1{font-size:29px; margin:10px 0 10px; line-height:1.2}
+  .lede{font-size:13.5px; line-height:1.65; margin-bottom:14px}
+  .chips{gap:6px}
+  .chip{font-size:11px; padding:5px 10px; line-height:1.45}
+  .notice{font-size:11.5px; padding:8px 11px; line-height:1.6; margin-top:12px; display:block}
+  .toc{margin:0 -14px 12px; padding:7px 14px; gap:5px}
+  .toc a{font-size:11.5px; padding:5px 10px}
+
+  /* hero */
+  .hero{border-radius:18px}
+  .hero-left,.hero-right{padding:18px 15px 16px}
+  .hero-kicker{font-size:11px; letter-spacing:.04em; gap:8px; align-items:flex-start; line-height:1.5}
+  .hero-kicker i{margin-top:5px}
+  .hero-title{font-size:17px; margin:8px 0 4px}
+  .hero-sub{font-size:12px; margin-bottom:14px; line-height:1.6}
+  .balls{gap:5px; flex-wrap:wrap}
+  .ball{width:33px; height:33px; font-size:13.5px}
+  .ball.sm{width:25px; height:25px; font-size:11px}
+  .ball-sep{height:20px; margin:0 2px}
+  .ticket-meta{gap:6px; margin-top:13px}
+  .ticket-meta span{font-size:10.5px; padding:3px 8px}
+  .odds-row{grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px}
+  .odds{padding:8px 7px; border-radius:10px}
+  .odds small{font-size:9.5px; letter-spacing:0; white-space:nowrap}
+  .odds b{font-size:11.5px; white-space:nowrap; letter-spacing:-.03em; line-height:1.5}
+  .odds em{font-size:9px; line-height:1.35; margin-top:1px}
+
+  .game-head{flex-direction:column; align-items:flex-start; gap:3px; margin-bottom:11px}
+  .game-head h2{font-size:14.5px}
+  .game-head span{font-size:10.5px}
+  .btns{gap:8px}
+  .btns .btn{flex:1; padding:11px 8px; font-size:13px; text-align:center}
+  .sim-out{padding:12px 12px; min-height:150px}
+  .sim-hint{font-size:12.5px}
+  .sim-note,.sim-tag{font-size:11px}
+  .sim-table{font-size:11px}
+  .sim-table th,.sim-table td{padding:3px 3px}
+  .sim-table th{font-size:10px}
+  .verdict{font-size:14px; flex-wrap:wrap; gap:6px 10px}
+  .verdict.lose span{flex-basis:100%; font-size:11.5px}
+  .real-strip{padding:12px 13px; border-radius:14px}
+  .real-head{font-size:11.5px; align-items:flex-start; line-height:1.5}
+  .real-head .dot{margin-top:5px}
+  .countdown{font-size:18px}
+  .real-body{gap:8px 12px}
+  .real-note{font-size:11px; line-height:1.55}
+
+  /* sections */
+  section{padding:26px 0 4px}
+  .sec-head{flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:5px; margin-bottom:12px}
+  .sec-head h2{font-size:19px; line-height:1.35}
+  .sec-head h2 i{font-size:12px; margin-right:6px; vertical-align:1px}
+  .sec-head p{font-size:11px; line-height:1.5}
+  .sec-note{font-size:11px; line-height:1.65; margin-top:10px}
+
+  .stats{gap:8px}
+  .stat{padding:13px 12px 11px; border-radius:13px}
+  .stat-label{font-size:10.5px}
+  .stat-value{font-size:22px; margin:2px 0 1px}
+  .stat-value span{font-size:11px}
+  .stat-sub{font-size:10px; line-height:1.45}
+
+  /* tier cards */
+  .table-wrap{overflow:visible; border:none; background:transparent; border-radius:0}
+  .tier-table{min-width:0; display:block; font-size:12px}
+  .tier-table thead{display:none}
+  .tier-table tbody{display:block}
+  .tier-table tr{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); grid-template-areas:"name amt" "cond amt" "prob prob" "combos ev"; gap:5px 10px; padding:13px 14px 12px; margin-bottom:8px; border:1px solid var(--line); border-radius:14px; background:var(--panel)}
+  .tier-table tr:last-child{margin-bottom:0}
+  .tier-table tr.total{background:rgba(245,198,107,.07); border-color:rgba(245,198,107,.25)}
+  .tier-table td{display:block; padding:0; border:none; text-align:left!important; white-space:normal; min-width:0}
+  .tier-table td::before{content:attr(data-label); display:block; font-size:9.5px; color:var(--dim); font-weight:500; letter-spacing:.02em; line-height:1.4; margin-bottom:1px}
+  .tier-table td.tier-name-cell::before,.tier-table td.cond::before{display:none}
+  .tier-table td.tier-name-cell{grid-area:name}
+  .tier-table td.cond{grid-area:cond; font-size:11.5px; line-height:1.45; align-self:start}
+  .tier-table td.amt{grid-area:amt; text-align:right!important; align-self:start; font-size:13.5px; line-height:1.4}
+  .tier-table td.amt small{font-size:9.5px; margin-top:1px}
+  .tier-table td.prob-cell{grid-area:prob; min-width:0; margin-top:5px; padding-top:7px!important; border-top:1px dashed var(--line2)}
+  .tier-table td.prob-cell .prob-main{font-size:13.5px}
+  .tier-table td.prob-cell .pbar{max-width:none; margin-top:6px}
+  .tier-table td.combos{grid-area:combos; font-size:12.5px; text-align:left!important}
+  .tier-table td.ev{grid-area:ev; font-size:12.5px}
+
+  /* calibration */
+  .calib{padding:2px 14px; border-radius:14px}
+  .calib-row{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) 52px; grid-template-areas:"name n1 n2 ratio" "name bar bar bar"; gap:3px 8px; padding:13px 0; align-items:center}
+  .calib-name{grid-area:name; font-size:12.5px; align-self:start; padding-top:12px; white-space:nowrap}
+  .calib-row > .calib-num:nth-child(2){grid-area:n1}
+  .calib-row > .calib-num:nth-child(3){grid-area:n2}
+  .calib-row .calib-bar{grid-area:bar; display:block; height:5px}
+  .calib-ratio{grid-area:ratio; font-size:13.5px; text-align:right}
+  .calib-num span{font-size:10px}
+  .calib-num b{font-size:16px}
+  .calib-num em{display:none}
+
+  /* backtest & ledger stats */
+  .bt-card{padding:15px 13px; border-radius:14px}
+  .bt-top{grid-template-columns:1fr 1fr; gap:12px 10px; margin-bottom:13px}
+  .bt-num small{font-size:10.5px}
+  .bt-num b{font-size:21px}
+  .bt-num em{font-size:10px}
+  .bt-chips{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .hit-chip{font-size:10.5px; padding:5px 8px}
+
+  /* heatmap */
+  .heat-card{padding:15px 13px 13px; border-radius:14px}
+  .heat-head{margin-bottom:11px}
+  .heat-head h3{font-size:14px}
+  .heat-head span{font-size:10px}
+  .hgrid{gap:5px}
+  .hgrid.red{grid-template-columns:repeat(6,1fr)}
+  .hgrid.blue{grid-template-columns:repeat(4,1fr)}
+  .hcell{padding:5px 2px 4px; border-radius:7px}
+  .hcell b{font-size:12px}
+  .hcell span{font-size:9px}
+  .heat-foot{margin-top:11px; gap:6px 12px; font-size:11px}
+
+  /* mobile card tables */
+  .draw-scroll{max-height:540px; border-radius:14px; -webkit-overflow-scrolling:touch}
+  .draw-table{min-width:0; display:block; font-size:12px}
+  .draw-table thead{display:none}
+  .draw-table tbody{display:block}
+  .draw-table tr{display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"issue date" "balls balls" "first second"; gap:4px 8px; padding:10px 13px; border-bottom:1px solid rgba(255,255,255,.06)}
+  .draw-table tr:hover td{background:transparent}
+  .draw-table td{padding:0; border:none; display:block; white-space:normal}
+  .draw-table td.issue{grid-area:issue; font-size:13px}
+  .draw-table td.date{grid-area:date; text-align:right; font-size:11px; align-self:center}
+  .draw-table td.balls-cell{grid-area:balls; padding:2px 0 1px}
+  .draw-table td.prize-col{font-size:11.5px; font-weight:600; white-space:normal; line-height:1.45}
+  .draw-table td.prize-col::before{content:attr(data-label) " "; color:var(--dim); font-weight:400; font-size:10.5px}
+  .draw-table td.prize-col small{display:block; margin-left:0; font-size:10.5px; line-height:1.35}
+  .draw-table td.prize-1{grid-area:first}
+  .draw-table td.prize-2{grid-area:second; text-align:right}
+  .draw-table .mini-balls{gap:3px}
+  .draw-table .mini-balls .ball-sep{margin:0}
+  .draw-table tr.win{background:rgba(245,198,107,.06)}
+  .draw-table tr.win td{background:transparent}
+
+  .ledger-scroll{max-height:none; border-radius:14px}
+  .ledger-table tr{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"issue result" "date result" "ticket ticket" "draw draw" "hits prize"; gap:3px 10px; padding:12px 13px}
+  .ledger-table td.issue{grid-area:issue}
+  .ledger-table td.date{grid-area:date; text-align:left; align-self:start; font-size:11px}
+  .ledger-table td.ticket-balls-cell{grid-area:ticket; padding-top:6px}
+  .ledger-table td.draw-balls-cell{grid-area:draw; padding-top:2px}
+  .ledger-table td.ticket-balls-cell::before,.ledger-table td.draw-balls-cell::before{content:attr(data-label); display:block; font-size:9.5px; color:var(--dim); margin-bottom:2px}
+  .ledger-table td.hits{grid-area:hits; white-space:normal; font-size:11.5px; padding-top:5px}
+  .ledger-table td.hits::before{content:attr(data-label) "："; color:var(--dim); font-weight:400}
+  .ledger-table td.result-cell{grid-area:result; text-align:right; align-self:start}
+  .ledger-table td.result-cell::before{content:attr(data-label); display:block; font-size:9.5px; color:var(--dim); margin-bottom:2px; font-weight:400}
+  .ledger-table td.prize-col{grid-area:prize; text-align:right; align-self:end; font-size:12px}
+  .ledger-table td.prize-col::before{content:attr(data-label) " "; color:var(--dim); font-weight:400; font-size:10.5px}
+  .ledger-table td.prize-col small{display:inline; margin-left:0}
+
+  /* method */
+  .method{padding:15px 14px 13px; border-radius:14px; min-width:0}
+  .method h3{font-size:13.5px}
+  .method p{font-size:12px; line-height:1.75}
+  .formula{font-size:11px; white-space:normal; overflow-wrap:anywhere; line-height:1.7; padding:8px 9px; max-width:100%}
+  .disclaimer{padding:13px 14px; font-size:11.5px; line-height:1.7; margin-top:18px}
+  footer{padding:20px 0 34px; font-size:10.5px; flex-direction:column; gap:5px; line-height:1.6}
+}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="top">
+    <div class="eyebrow">CHINA WELFARE LOTTERY · 双色球 · 2026 年度数据</div>
+    <h1>双色球 <span class="gold">2026</span> 年度盘点<br>与每期一注挑战</h1>
+    <p class="lede">用 150 期真实开奖数据核算 6 个奖级的中奖概率；并按“一次均匀随机摇奖”<b>每期开奖前</b>生成 1 注号码（生成后固定不变），<b>开奖后</b>逐期核对官方结果。当前挑战为第 26151 期（2026-12-31 周四）。</p>
+    <div class="chips">
+      <span class="chip">数据区间 <b>26001 – 26150 期</b>（2026-01-01 至 2026-12-29）</span>
+      <span class="chip">当前挑战 <b>第 26151 期 · 2026-12-31 周四</b></span>
+      <span class="chip">数据源 <b>500 彩票网历史开奖</b></span>
+      <span class="chip">单注 <b>¥2</b> · 样本空间 <b>17,721,088</b> 种组合</span>
+    </div>
+    <div class="notice">仅供娱乐与概率科普：双色球每期开奖相互独立，历史号码与冷热统计不具备预测能力，切勿据此投注。</div>
+  </header>
+
+  <nav class="toc" aria-label="页面导航">
+    <a href="#s-overview">概览</a>
+    <a href="#s-prob">概率</a>
+    <a href="#s-calib">校准</a>
+    <a href="#s-backtest">回测</a>
+    <a href="#s-ledger">流水账</a>
+    <a href="#s-heat">热度</a>
+    <a href="#s-draws">开奖表</a>
+    <a href="#s-method">方法</a>
+  </nav>
+
+  <!-- ===================== HERO / GAME ===================== -->
+  <div class="card hero">
+    <div class="hero-left">
+      <div class="hero-kicker"><i></i>当前挑战 · 第 26151 期 · 2026-12-31（周四）</div>
+      <div class="hero-title">按“概率事件”生成的一注号码</div>
+      <div class="hero-sub">红球 33 选 6（不放回）＋ 蓝球 16 选 1，等概率抽样；每个组合中一等奖的概率完全相同。每期 1 注，开奖前生成、公开记录、不可更改。</div>
+      <div class="balls"><span class="ball red">01</span><span class="ball red">05</span><span class="ball red">09</span><span class="ball red">10</span><span class="ball red">15</span><span class="ball red">22</span><span class="ball-sep"></span><span class="ball blue">11</span></div>
+      <div class="ticket-meta">
+        <span>单式 1 注 · ¥2</span>
+        <span>生成方式：密码学安全随机数</span>
+        <span>生成时间：2026-12-29 23:34:21</span>
+      </div>
+      <div class="odds-row">
+        <div class="odds"><small>一等奖概率</small><b>1 / 17,721,088</b><em>0.0000056%</em></div>
+        <div class="odds"><small>任意奖级概率</small><b>1 / 14.9</b><em>6.709%</em></div>
+        <div class="odds"><small>单注期望回报</small><b>¥0.98</b><em>每投入 ¥2 约回收 49.0%</em></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="game-head">
+        <h2>小游戏 · 这一注会中吗？</h2>
+        <span>随机模拟 / 100,000 期压力测试</span>
+      </div>
+      <div class="btns">
+        <button class="btn primary" id="btnSim" type="button">模拟开奖 1 次</button>
+        <button class="btn" id="btnMany" type="button">模拟 10 万次</button>
+      </div>
+      <div class="sim-out" id="simOut">
+        <div class="sim-hint">点击「模拟开奖 1 次」，看看这一注在独立随机开奖下的结果；或点击「模拟 10 万次」，观察 6 个奖级的出现频率是否与理论概率吻合。</div>
+        <div class="sim-note">模拟采用与真实摇奖相同的均匀抽样：33 选 6 红球、16 选 1 蓝球；一等奖按 2026 年单注加权均值 ¥569.3 万计。</div>
+      </div>
+      
+        <div class="real-strip pending">
+          <div class="real-head"><span class="dot"></span>真实开奖核验 · 第 26151 期（2026-12-31 周四）尚未开奖</div>
+          <div class="real-body">
+            <div class="real-label">距开奖</div>
+            <div class="countdown" id="countdown">计算中…</div>
+            <div class="real-note">开奖后自动运行 <code>challenge_period.py cycle</code> 核验并刷新本页，届时显示真实开奖号码与中奖结论。</div>
+          </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- ===================== 2026 OVERVIEW ===================== -->
+  <section id="s-overview">
+    <div class="sec-head">
+      <h2><i>01</i>2026 年度开奖概览</h2>
+      <p>第 26001 期起至最新一期，共 150 期</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">开奖期数</div>
+        <div class="stat-value">150<span>期</span></div>
+        <div class="stat-sub">第 26001 – 26150 期 · 01-01 至 12-29</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">全年销量</div>
+        <div class="stat-value">¥568.58<span>亿</span></div>
+        <div class="stat-sub">场均 ¥3.79 亿 · 折合 284.3 亿注</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">一等奖中出</div>
+        <div class="stat-value">1,429<span>注</span></div>
+        <div class="stat-sub">场均 9.53 注 · 单注加权均值 ¥569.3 万</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">二等奖中出</div>
+        <div class="stat-value">23,362<span>注</span></div>
+        <div class="stat-sub">场均 155.7 注 · 单注加权均值 ¥20.45 万</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">单注最高头奖</div>
+        <div class="stat-value">¥1,000<span>万</span></div>
+        <div class="stat-sub">第 26003 期 · 头奖空开 2 期</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">奖池滚存</div>
+        <div class="stat-value">¥13.99<span>亿</span></div>
+        <div class="stat-sub">截至第 26150 期</div>
+      </div></div>
+    <p class="sec-note">口径：销量、奖池、一/二等奖注数及单注奖金均来自 500 彩票网历史开奖表；“单注加权均值”＝全年实际派奖总额 ÷ 中奖总注数。2026 年有 2 期头奖空开（第 26048、26083 期）。</p>
+  </section>
+
+  <!-- ===================== PROBABILITY TABLE ===================== -->
+  <section id="s-prob">
+    <div class="sec-head">
+      <h2><i>02</i>六个奖级 · 中奖概率与期望</h2>
+      <p>组合数 / 17,721,088 · 单注 ¥2</p>
+    </div>
+    <div class="table-wrap">
+      <table class="tier-table">
+        <thead>
+          <tr>
+            <th>奖级</th>
+            <th>中奖条件</th>
+            <th class="num">中奖组合数</th>
+            <th>单注中奖概率</th>
+            <th class="num">2026 单注奖金</th>
+            <th class="num">期望贡献 / 注</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td class="tier-name-cell"><span class="tier-badge t1">一等奖</span></td>
+          <td class="cond">6 红 + 1 蓝</td>
+          <td class="num combos" data-label="中奖组合数">1</td>
+          <td class="prob-cell" data-label="单注中奖概率">
+            <div class="prob-main">1 / 17,721,088</div>
+            <div class="prob-sub">0.0000056%</div>
+            <div class="pbar"><i style="width:100.0%"></i></div>
+          </td>
+          <td class="num amt" data-label="2026 单注奖金">¥5,692,834<small>浮动奖 · 2026 加权均值</small></td>
+          <td class="num ev" data-label="期望贡献 / 注">¥0.3212</td>
+        </tr>
+        <tr>
+          <td class="tier-name-cell"><span class="tier-badge t2">二等奖</span></td>
+          <td class="cond">6 红 + 0 蓝</td>
+          <td class="num combos" data-label="中奖组合数">15</td>
+          <td class="prob-cell" data-label="单注中奖概率">
+            <div class="prob-main">1 / 1,181,406</div>
+            <div class="prob-sub">0.0000846%</div>
+            <div class="pbar"><i style="width:83.8%"></i></div>
+          </td>
+          <td class="num amt" data-label="2026 单注奖金">¥204,519<small>浮动奖 · 2026 加权均值</small></td>
+          <td class="num ev" data-label="期望贡献 / 注">¥0.1731</td>
+        </tr>
+        <tr>
+          <td class="tier-name-cell"><span class="tier-badge t3">三等奖</span></td>
+          <td class="cond">5 红 + 1 蓝</td>
+          <td class="num combos" data-label="中奖组合数">162</td>
+          <td class="prob-cell" data-label="单注中奖概率">
+            <div class="prob-main">1 / 109,389</div>
+            <div class="prob-sub">0.0009142%</div>
+            <div class="pbar"><i style="width:69.5%"></i></div>
+          </td>
+          <td class="num amt" data-label="2026 单注奖金">¥3,000<small>固定奖</small></td>
+          <td class="num ev" data-label="期望贡献 / 注">¥0.0274</td>
+        </tr>
+        <tr>
+          <td class="tier-name-cell"><span class="tier-badge t4">四等奖</span></td>
+          <td class="cond">5 红 + 0 蓝 或 4 红 + 1 蓝</td>
+          <td class="num combos" data-label="中奖组合数">7,695</td>
+          <td class="prob-cell" data-label="单注中奖概率">
+            <div class="prob-main">1 / 2,303</div>
+            <div class="prob-sub">0.043423%</div>
+            <div class="pbar"><i style="width:46.4%"></i></div>
+          </td>
+          <td class="num amt" data-label="2026 单注奖金">¥200<small>固定奖</small></td>
+          <td class="num ev" data-label="期望贡献 / 注">¥0.0868</td>
+        </tr>
+        <tr>
+          <td class="tier-name-cell"><span class="tier-badge t5">五等奖</span></td>
+          <td class="cond">4 红 + 0 蓝 或 3 红 + 1 蓝</td>
+          <td class="num combos" data-label="中奖组合数">137,475</td>
+          <td class="prob-cell" data-label="单注中奖概率">
+            <div class="prob-main">1 / 129</div>
+            <div class="prob-sub">0.775771%</div>
+            <div class="pbar"><i style="width:29.1%"></i></div>
+          </td>
+          <td class="num amt" data-label="2026 单注奖金">¥10<small>固定奖</small></td>
+          <td class="num ev" data-label="期望贡献 / 注">¥0.0776</td>
+        </tr>
+        <tr>
+          <td class="tier-name-cell"><span class="tier-badge t6">六等奖</span></td>
+          <td class="cond">2 红 + 1 蓝 / 1 红 + 1 蓝 / 0 红 + 1 蓝</td>
+          <td class="num combos" data-label="中奖组合数">1,043,640</td>
+          <td class="prob-cell" data-label="单注中奖概率">
+            <div class="prob-main">1 / 17</div>
+            <div class="prob-sub">5.889255%</div>
+            <div class="pbar"><i style="width:17.0%"></i></div>
+          </td>
+          <td class="num amt" data-label="2026 单注奖金">¥5<small>固定奖</small></td>
+          <td class="num ev" data-label="期望贡献 / 注">¥0.2945</td>
+        </tr>
+          <tr class="total">
+            <td class="tier-name-cell"><span class="tier-badge t4">合计</span></td>
+            <td class="cond">任意一个奖级</td>
+            <td class="num combos" data-label="中奖组合数">1,188,988</td>
+            <td class="prob-cell" data-label="单注中奖概率">
+              <div class="prob-main">1 / 14.90</div>
+              <div class="prob-sub">6.709%</div>
+              <div class="pbar"><i style="width:100%"></i></div>
+            </td>
+            <td class="num amt" data-label="2026 单注奖金">—</td>
+            <td class="num ev" data-label="期望贡献 / 注">¥0.98</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-note">计算式：单注概率 = 该奖级中奖组合数 ÷ C(33,6)×16；浮动奖（一、二等奖）期望贡献按 2026 年单注加权均值计算；固定奖为三等奖 ¥3,000、四等奖 ¥200、五等奖 ¥10、六等奖 ¥5。合计期望贡献 ¥0.98 即每花 ¥2 买一注的数学期望回收，对应返还率 49.0%。</p>
+  </section>
+
+  <!-- ===================== CALIBRATION ===================== -->
+  <section id="s-calib">
+    <div class="sec-head">
+      <h2><i>03</i>概率校准 · 理论 vs 2026 实际</h2>
+      <p>以全年销量 ÷ 2 折算总注数</p>
+    </div>
+    <div class="calib">
+      <div class="calib-row">
+        <div class="calib-name">一等奖</div>
+        <div class="calib-num"><span>理论应中</span><b>1,604.2</b><em>注</em></div>
+        <div class="calib-num"><span>实际中出</span><b>1,429</b><em>注</em></div>
+        <div class="calib-bar"><i style="width:89.1%"></i></div>
+        <div class="calib-ratio">89.1%</div>
+      </div>
+      <div class="calib-row">
+        <div class="calib-name">二等奖</div>
+        <div class="calib-num"><span>理论应中</span><b>24,063.6</b><em>注</em></div>
+        <div class="calib-num"><span>实际中出</span><b>23,362</b><em>注</em></div>
+        <div class="calib-bar"><i class="blue" style="width:97.1%"></i></div>
+        <div class="calib-ratio">97.1%</div>
+      </div></div>
+    <p class="sec-note">全年销量 ¥568.58 亿 ≈ 284.3 亿注。按单注概率推算，一等奖理论应中 1,604.2 注、实际中出 1,429 注；二等奖理论 24,063.6 注、实际 23,362 注。实际值略低于理论值，可由抽样波动解释——头奖注数受热门号码集中投注影响，成簇波动本就大于标准泊松波动；这也从侧面印证了“单注概率固定、无法被选号技巧改变”。</p>
+  </section>
+
+  <!-- ===================== BACKTEST ===================== -->
+  <section id="s-backtest">
+    <div class="sec-head">
+      <h2><i>04</i>把这一注放回 2026 年每一期</h2>
+      <p>同一注号码（原始挑战票 26149）· 逐期投注 148 期 · 每期 ¥2</p>
+    </div>
+    <div class="bt-card">
+      <div class="bt-top">
+        <div class="bt-num"><small>投注期数 / 成本</small><b>148 期</b><em>¥296</em></div>
+        <div class="bt-num"><small>中奖次数</small><b class="gold">13 次</b><em>期望 9.9 次</em></div>
+        <div class="bt-num"><small>累计奖金</small><b class="green">¥70</b><em>以各期实际浮动奖计</em></div>
+        <div class="bt-num"><small>投入回报率</small><b>23.6%</b><em>期望 49.0%</em></div>
+        <div class="bt-num"><small>最高奖级</small><b>五等奖</b><em>无一等奖</em></div>
+      </div>
+      <div class="bt-chips"><span class="hit-chip t6"><b>26007</b> 01-15 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26013</b> 01-29 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26014</b> 02-01 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26019</b> 02-12 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26044</b> 04-21 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26048</b> 04-30 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26058</b> 05-24 · 六等奖 ¥5</span><span class="hit-chip t5"><b>26059</b> 05-26 · 五等奖 ¥10</span><span class="hit-chip t6"><b>26072</b> 06-25 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26075</b> 07-02 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26080</b> 07-14 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26094</b> 08-16 · 六等奖 ¥5</span><span class="hit-chip t6"><b>26141</b> 12-08 · 六等奖 ¥5</span></div>
+    </div>
+    <p class="sec-note">回测规则：把原始挑战票（第 26149 期的同一注号码）的红球与蓝球分别与 2026 年此前每一期开奖号码比对，按 calcTier 规则判定奖级；一、二等奖按当期真实单注奖金计，固定奖按规则计。148 期共命中 13 次（多为蓝球命中的六等奖），符合“每次约 6.7% 中奖率”的长期频率；小奖可以回本一小部分，头奖依旧遥不可及。</p>
+  </section>
+
+  <!-- ===================== CHALLENGE LEDGER ===================== -->
+  <section id="s-ledger">
+    <div class="sec-head">
+      <h2><i>05</i>每期一注挑战流水账</h2>
+      <p>每期开奖前生成 1 注 · 开奖后按官方号码核对 · 共 3 期（已核验 2 期）</p>
+    </div>
+    
+      <div class="bt-card">
+        <div class="bt-top">
+          <div class="bt-num"><small>已开奖 / 已核验</small><b>2 期</b><em>账本共 3 期（含待开奖）</em></div>
+          <div class="bt-num"><small>累计投入</small><b>¥4</b><em>每期 1 注 ¥2</em></div>
+          <div class="bt-num"><small>中奖次数</small><b class="gold">1 次</b><em>理论期望 0.1 次</em></div>
+          <div class="bt-num"><small>累计奖金</small><b class="green">¥5</b><em>理论期望 ¥2</em></div>
+          <div class="bt-num"><small>最高奖级</small><b>六等奖</b><em>回报率 125.0%</em></div>
+        </div>
+      </div>
+    <div class="draw-scroll ledger-scroll">
+      <table class="draw-table ledger-table">
+        <thead>
+          <tr>
+            <th>期号</th>
+            <th>开奖日期</th>
+            <th>挑战票（红 6 + 蓝 1）</th>
+            <th>开奖号码</th>
+            <th>命中</th>
+            <th>结果</th>
+            <th>奖金</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td class="issue">26151</td>
+          <td class="date">2026-12-31 周四</td>
+          <td class="ticket-balls-cell" data-label="挑战票（红 6 + 蓝 1）"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">05</span><span class="ball red sm">09</span><span class="ball red sm">10</span><span class="ball red sm">15</span><span class="ball red sm">22</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="draw-balls-cell" data-label="开奖号码"><span class="void">待官方公布</span></td>
+          <td class="hits" data-label="命中"><span class="void">待开奖</span></td>
+          <td class="result-cell" data-label="结果"><span class="tier-badge t0">待核验</span></td>
+          <td class="prize-col" data-label="奖金"><span class="void">—</span></td>
+        </tr>
+        <tr class="win">
+          <td class="issue">26150</td>
+          <td class="date">2026-12-29 周二</td>
+          <td class="ticket-balls-cell" data-label="挑战票（红 6 + 蓝 1）"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">02</span><span class="ball red sm">10</span><span class="ball red sm">13</span><span class="ball red sm">20</span><span class="ball red sm">23</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="draw-balls-cell" data-label="开奖号码"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">07</span><span class="ball red sm">15</span><span class="ball red sm">18</span><span class="ball red sm">27</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="hits" data-label="命中">红 0 · 蓝 中</td>
+          <td class="result-cell" data-label="结果"><span class="tier-badge t6">六等奖</span></td>
+          <td class="prize-col" data-label="奖金">¥5</td>
+        </tr>
+        <tr>
+          <td class="issue">26149</td>
+          <td class="date">2026-12-27 周日</td>
+          <td class="ticket-balls-cell" data-label="挑战票（红 6 + 蓝 1）"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">12</span><span class="ball red sm">16</span><span class="ball red sm">28</span><span class="ball red sm">29</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="draw-balls-cell" data-label="开奖号码"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">06</span><span class="ball red sm">17</span><span class="ball red sm">19</span><span class="ball red sm">24</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="hits" data-label="命中">红 1 · 蓝 未中</td>
+          <td class="result-cell" data-label="结果"><span class="tier-badge t0">未中奖</span></td>
+          <td class="prize-col" data-label="奖金"><span class="void">—</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <p class="sec-note">规则：每期开奖前用系统密码学安全随机数（<code>secrets</code>）生成 1 注——33 选 6 不放回 + 16 选 1——写入账本后固定不变；开奖后由自动任务核对官方开奖并逐期累计。号码完全均匀随机，不参考冷热、遗漏或任何“策略”；长期看中奖次数与投入回报会逼近理论期望（约每 14.9 期中小奖 1 次、回报率约 49%），这正是随机性本身的样子。</p>
+  </section>
+
+  <!-- ===================== HEATMAP ===================== -->
+  <section id="s-heat">
+    <div class="sec-head">
+      <h2><i>06</i>2026 年号码出现频次</h2>
+      <p>150 期 · 红球理论均值 27.3 次 · 蓝球理论均值 9.38 次</p>
+    </div>
+    <div class="heat-grid">
+      <div class="heat-card">
+        <div class="heat-head"><h3>红球 1 – 33</h3><span>每期开 6 个 · 共 150 期</span></div>
+        <div class="hgrid red"><div class="hcell" style="background:rgba(226,58,63,0.40)"><b>01</b><span>28 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.51)"><b>02</b><span>32 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.34)"><b>03</b><span>26 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.51)"><b>04</b><span>32 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.34)"><b>05</b><span>26 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.43)"><b>06</b><span>29 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.34)"><b>07</b><span>26 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.10)"><b>08</b><span>17 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.45)"><b>09</b><span>30 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.48)"><b>10</b><span>31 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.29)"><b>11</b><span>24 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.15)"><b>12</b><span>19 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.56)"><b>13</b><span>34 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.45)"><b>14</b><span>30 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.34)"><b>15</b><span>26 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.37)"><b>16</b><span>27 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.24)"><b>17</b><span>22 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.43)"><b>18</b><span>29 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.29)"><b>19</b><span>24 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.18)"><b>20</b><span>20 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.26)"><b>21</b><span>23 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.62)"><b>22</b><span>36 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.26)"><b>23</b><span>23 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.62)"><b>24</b><span>36 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.45)"><b>25</b><span>30 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.18)"><b>26</b><span>20 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.43)"><b>27</b><span>29 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.32)"><b>28</b><span>25 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.37)"><b>29</b><span>27 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.78)"><b>30</b><span>42 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.32)"><b>31</b><span>25 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.34)"><b>32</b><span>26 次</span></div><div class="hcell" style="background:rgba(226,58,63,0.34)"><b>33</b><span>26 次</span></div></div>
+        <div class="heat-foot">
+          <span>最热：<span class="mini-tag">30<em>42</em></span> <span class="mini-tag">22<em>36</em></span> <span class="mini-tag">24<em>36</em></span> <span class="mini-tag">13<em>34</em></span> <span class="mini-tag">02<em>32</em></span> <span class="mini-tag">04<em>32</em></span></span>
+          <span>最冷：<span class="mini-tag cold">08<em>17</em></span> <span class="mini-tag cold">12<em>19</em></span> <span class="mini-tag cold">26<em>20</em></span> <span class="mini-tag cold">20<em>20</em></span> <span class="mini-tag cold">17<em>22</em></span></span>
+        </div>
+      </div>
+      <div class="heat-card">
+        <div class="heat-head"><h3>蓝球 1 – 16</h3><span>每期开 1 个 · 共 150 期</span></div>
+        <div class="hgrid blue"><div class="hcell" style="background:rgba(52,124,255,0.59)"><b>01</b><span>12 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.72)"><b>02</b><span>14 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.47)"><b>03</b><span>10 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.78)"><b>04</b><span>15 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.59)"><b>05</b><span>12 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.10)"><b>06</b><span>4 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.29)"><b>07</b><span>7 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.53)"><b>08</b><span>11 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.16)"><b>09</b><span>5 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.47)"><b>10</b><span>10 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.47)"><b>11</b><span>10 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.59)"><b>12</b><span>12 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.29)"><b>13</b><span>7 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.22)"><b>14</b><span>6 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.41)"><b>15</b><span>9 次</span></div><div class="hcell" style="background:rgba(52,124,255,0.22)"><b>16</b><span>6 次</span></div></div>
+        <div class="heat-foot">
+          <span>最热：<span class="mini-tag blue-t">04<em>15</em></span> <span class="mini-tag blue-t">02<em>14</em></span> <span class="mini-tag blue-t">01<em>12</em></span> <span class="mini-tag blue-t">05<em>12</em></span></span>
+          <span>最冷：<span class="mini-tag blue-c">06<em>4</em></span> <span class="mini-tag blue-c">09<em>5</em></span> <span class="mini-tag blue-c">16<em>6</em></span> <span class="mini-tag blue-c">14<em>6</em></span></span>
+        </div>
+      </div>
+    </div>
+    <p class="sec-note">热度仅作展示：在独立随机模型中，每个红球每期以 6/33 的概率被抽中，每个蓝球以 1/16 的概率被抽中；冷热偏离属于正常的抽样波动，下一期出现概率不会因“太冷该回补”或“太热会延续”而改变。</p>
+  </section>
+
+  <!-- ===================== ALL DRAWS ===================== -->
+  <section id="s-draws">
+    <div class="sec-head">
+      <h2><i>07</i>2026 年全部开奖号码</h2>
+      <p>共 150 期 · 倒序排列 · 可滚动查看</p>
+    </div>
+    <div class="draw-scroll">
+      <table class="draw-table">
+        <thead>
+          <tr>
+            <th>期号</th>
+            <th>开奖日期</th>
+            <th>开奖号码（红球 6 + 蓝球 1）</th>
+            <th>一等奖</th>
+            <th>二等奖</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td class="num issue">26150</td>
+          <td class="date">2026-12-29</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">07</span><span class="ball red sm">15</span><span class="ball red sm">18</span><span class="ball red sm">27</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥779.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">242 注<small>¥10.09 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26149</td>
+          <td class="date">2026-12-27</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">06</span><span class="ball red sm">17</span><span class="ball red sm">19</span><span class="ball red sm">24</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">10 注<small>¥754.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">123 注<small>¥25.85 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26148</td>
+          <td class="date">2026-12-24</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">13</span><span class="ball red sm">19</span><span class="ball red sm">22</span><span class="ball red sm">23</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">13</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥767.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">114 注<small>¥23.50 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26147</td>
+          <td class="date">2026-12-22</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">09</span><span class="ball red sm">10</span><span class="ball red sm">17</span><span class="ball red sm">19</span><span class="ball red sm">29</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">10 注<small>¥697.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">212 注<small>¥11.66 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26146</td>
+          <td class="date">2026-12-20</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">11</span><span class="ball red sm">13</span><span class="ball red sm">15</span><span class="ball red sm">25</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">14</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">123 注<small>¥28.05 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26145</td>
+          <td class="date">2026-12-17</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">09</span><span class="ball red sm">10</span><span class="ball red sm">14</span><span class="ball red sm">22</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">90 注<small>¥111.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">467 注<small>¥4.79 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26144</td>
+          <td class="date">2026-12-15</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">10</span><span class="ball red sm">13</span><span class="ball red sm">27</span><span class="ball red sm">30</span><span class="ball red sm">31</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">60 注<small>¥45.20 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26143</td>
+          <td class="date">2026-12-13</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">15</span><span class="ball red sm">17</span><span class="ball red sm">21</span><span class="ball red sm">27</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">14</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥830.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">140 注<small>¥20.68 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26142</td>
+          <td class="date">2026-12-10</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">03</span><span class="ball red sm">05</span><span class="ball red sm">15</span><span class="ball red sm">21</span><span class="ball red sm">22</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥916.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">85 注<small>¥24.49 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26141</td>
+          <td class="date">2026-12-08</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">10</span><span class="ball red sm">15</span><span class="ball red sm">20</span><span class="ball red sm">28</span><span class="ball red sm">32</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥721.6 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">76 注<small>¥25.51 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26140</td>
+          <td class="date">2026-12-06</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">06</span><span class="ball red sm">07</span><span class="ball red sm">10</span><span class="ball red sm">12</span><span class="ball red sm">18</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥827.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">162 注<small>¥17.71 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26139</td>
+          <td class="date">2026-12-03</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">08</span><span class="ball red sm">15</span><span class="ball red sm">16</span><span class="ball red sm">23</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">15 注<small>¥600.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">361 注<small>¥5.21 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26138</td>
+          <td class="date">2026-12-01</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">14</span><span class="ball red sm">19</span><span class="ball red sm">21</span><span class="ball red sm">24</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">78 注<small>¥32.43 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26137</td>
+          <td class="date">2026-11-29</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">07</span><span class="ball red sm">09</span><span class="ball red sm">12</span><span class="ball red sm">18</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">12 注<small>¥675.6 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">369 注<small>¥7.14 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26136</td>
+          <td class="date">2026-11-26</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">09</span><span class="ball red sm">11</span><span class="ball red sm">22</span><span class="ball red sm">27</span><span class="ball red sm">30</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥765.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">138 注<small>¥16.83 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26135</td>
+          <td class="date">2026-11-24</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">10</span><span class="ball red sm">16</span><span class="ball red sm">22</span><span class="ball red sm">26</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">13 注<small>¥662.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">188 注<small>¥14.08 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26134</td>
+          <td class="date">2026-11-22</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">05</span><span class="ball red sm">10</span><span class="ball red sm">17</span><span class="ball red sm">21</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">13 注<small>¥611.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">177 注<small>¥10.24 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26133</td>
+          <td class="date">2026-11-19</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">10</span><span class="ball red sm">11</span><span class="ball red sm">14</span><span class="ball red sm">21</span><span class="ball red sm">26</span><span class="ball-sep"></span><span class="ball blue sm">13</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">17 注<small>¥588.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">140 注<small>¥15.29 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26132</td>
+          <td class="date">2026-11-17</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">09</span><span class="ball red sm">13</span><span class="ball red sm">17</span><span class="ball red sm">18</span><span class="ball red sm">21</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">11 注<small>¥684.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">192 注<small>¥13.24 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26131</td>
+          <td class="date">2026-11-15</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">10</span><span class="ball red sm">19</span><span class="ball red sm">26</span><span class="ball red sm">31</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">15</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">97 注<small>¥33.59 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26130</td>
+          <td class="date">2026-11-12</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">02</span><span class="ball red sm">06</span><span class="ball red sm">16</span><span class="ball red sm">20</span><span class="ball red sm">28</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">9 注<small>¥775.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">160 注<small>¥19.37 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26129</td>
+          <td class="date">2026-11-10</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">09</span><span class="ball red sm">16</span><span class="ball red sm">20</span><span class="ball red sm">25</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">47 注<small>¥212.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">304 注<small>¥6.55 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26128</td>
+          <td class="date">2026-11-08</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">06</span><span class="ball red sm">10</span><span class="ball red sm">25</span><span class="ball red sm">27</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">161 注<small>¥17.53 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26127</td>
+          <td class="date">2026-11-05</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">13</span><span class="ball red sm">14</span><span class="ball red sm">19</span><span class="ball red sm">25</span><span class="ball red sm">29</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">79 注<small>¥36.04 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26126</td>
+          <td class="date">2026-11-03</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">09</span><span class="ball red sm">10</span><span class="ball red sm">13</span><span class="ball red sm">22</span><span class="ball red sm">29</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥901.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">159 注<small>¥15.78 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26125</td>
+          <td class="date">2026-11-01</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">06</span><span class="ball red sm">10</span><span class="ball red sm">15</span><span class="ball red sm">26</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">16 注<small>¥610.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">187 注<small>¥11.77 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26124</td>
+          <td class="date">2026-10-29</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">11</span><span class="ball red sm">17</span><span class="ball red sm">22</span><span class="ball red sm">23</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">09</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥665.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">220 注<small>¥7.53 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26123</td>
+          <td class="date">2026-10-27</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">05</span><span class="ball red sm">20</span><span class="ball red sm">21</span><span class="ball red sm">26</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥844.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">96 注<small>¥22.45 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26122</td>
+          <td class="date">2026-10-25</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">02</span><span class="ball red sm">04</span><span class="ball red sm">17</span><span class="ball red sm">19</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">09</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥682.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">115 注<small>¥13.87 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26121</td>
+          <td class="date">2026-10-22</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">07</span><span class="ball red sm">20</span><span class="ball red sm">24</span><span class="ball red sm">26</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥811.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">72 注<small>¥32.44 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26120</td>
+          <td class="date">2026-10-20</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">13</span><span class="ball red sm">14</span><span class="ball red sm">16</span><span class="ball red sm">18</span><span class="ball red sm">20</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">9 注<small>¥723.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">73 注<small>¥34.40 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26119</td>
+          <td class="date">2026-10-18</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">12</span><span class="ball red sm">22</span><span class="ball red sm">23</span><span class="ball red sm">25</span><span class="ball red sm">27</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">2 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">61 注<small>¥47.24 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26118</td>
+          <td class="date">2026-10-15</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">21</span><span class="ball red sm">22</span><span class="ball red sm">23</span><span class="ball red sm">28</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">14</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥878.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">80 注<small>¥29.56 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26117</td>
+          <td class="date">2026-10-13</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">11</span><span class="ball red sm">14</span><span class="ball red sm">22</span><span class="ball red sm">26</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">9 注<small>¥664.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">151 注<small>¥12.22 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26116</td>
+          <td class="date">2026-10-11</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">10</span><span class="ball red sm">19</span><span class="ball red sm">24</span><span class="ball red sm">27</span><span class="ball red sm">28</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥875.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">64 注<small>¥36.67 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26115</td>
+          <td class="date">2026-10-08</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">13</span><span class="ball red sm">14</span><span class="ball red sm">18</span><span class="ball red sm">22</span><span class="ball red sm">24</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">15 注<small>¥603.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">131 注<small>¥14.76 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26114</td>
+          <td class="date">2026-10-06</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">18</span><span class="ball red sm">23</span><span class="ball red sm">24</span><span class="ball red sm">29</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">11 注<small>¥577.6 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">133 注<small>¥8.02 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26113</td>
+          <td class="date">2026-09-29</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">04</span><span class="ball red sm">20</span><span class="ball red sm">24</span><span class="ball red sm">29</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">10 注<small>¥684.6 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">165 注<small>¥13.98 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26112</td>
+          <td class="date">2026-09-27</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">04</span><span class="ball red sm">11</span><span class="ball red sm">12</span><span class="ball red sm">17</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥721.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">123 注<small>¥13.53 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26111</td>
+          <td class="date">2026-09-24</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">07</span><span class="ball red sm">14</span><span class="ball red sm">22</span><span class="ball red sm">31</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">2 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">102 注<small>¥18.00 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26110</td>
+          <td class="date">2026-09-22</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">05</span><span class="ball red sm">16</span><span class="ball red sm">19</span><span class="ball red sm">26</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">14</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">12 注<small>¥665.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">173 注<small>¥14.35 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26109</td>
+          <td class="date">2026-09-20</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">09</span><span class="ball red sm">12</span><span class="ball red sm">15</span><span class="ball red sm">26</span><span class="ball red sm">30</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">06</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥820.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">114 注<small>¥17.59 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26108</td>
+          <td class="date">2026-09-17</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">11</span><span class="ball red sm">13</span><span class="ball red sm">14</span><span class="ball red sm">20</span><span class="ball red sm">28</span><span class="ball-sep"></span><span class="ball blue sm">16</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">2 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">95 注<small>¥27.62 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26107</td>
+          <td class="date">2026-09-15</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">05</span><span class="ball red sm">09</span><span class="ball red sm">17</span><span class="ball red sm">24</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">9 注<small>¥690.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">249 注<small>¥8.59 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26106</td>
+          <td class="date">2026-09-13</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">11</span><span class="ball red sm">13</span><span class="ball red sm">14</span><span class="ball red sm">22</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">14</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥895.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">105 注<small>¥18.83 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26105</td>
+          <td class="date">2026-09-10</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">04</span><span class="ball red sm">13</span><span class="ball red sm">14</span><span class="ball red sm">15</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">1 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">100 注<small>¥14.82 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26104</td>
+          <td class="date">2026-09-08</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">11</span><span class="ball red sm">12</span><span class="ball red sm">13</span><span class="ball red sm">19</span><span class="ball red sm">20</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">11 注<small>¥659.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">171 注<small>¥12.84 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26103</td>
+          <td class="date">2026-09-06</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">11</span><span class="ball red sm">20</span><span class="ball red sm">27</span><span class="ball red sm">28</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">15</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥801.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">125 注<small>¥21.10 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26102</td>
+          <td class="date">2026-09-03</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">04</span><span class="ball red sm">10</span><span class="ball red sm">13</span><span class="ball red sm">16</span><span class="ball red sm">25</span><span class="ball-sep"></span><span class="ball blue sm">09</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥828.6 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">93 注<small>¥17.67 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26101</td>
+          <td class="date">2026-09-01</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">06</span><span class="ball red sm">08</span><span class="ball red sm">09</span><span class="ball red sm">24</span><span class="ball red sm">25</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥888.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">183 注<small>¥10.61 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26100</td>
+          <td class="date">2026-08-30</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">04</span><span class="ball red sm">09</span><span class="ball red sm">13</span><span class="ball red sm">22</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">40 注<small>¥250.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">217 注<small>¥10.28 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26099</td>
+          <td class="date">2026-08-27</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">12</span><span class="ball red sm">14</span><span class="ball red sm">18</span><span class="ball red sm">30</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">2 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">75 注<small>¥37.90 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26098</td>
+          <td class="date">2026-08-25</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">08</span><span class="ball red sm">16</span><span class="ball red sm">18</span><span class="ball red sm">22</span><span class="ball red sm">25</span><span class="ball red sm">26</span><span class="ball-sep"></span><span class="ball blue sm">07</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥686.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">122 注<small>¥13.39 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26097</td>
+          <td class="date">2026-08-23</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">16</span><span class="ball red sm">24</span><span class="ball red sm">26</span><span class="ball red sm">29</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">2 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">96 注<small>¥26.42 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26096</td>
+          <td class="date">2026-08-20</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">04</span><span class="ball red sm">16</span><span class="ball red sm">22</span><span class="ball red sm">26</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥834.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">118 注<small>¥21.28 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26095</td>
+          <td class="date">2026-08-18</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">06</span><span class="ball red sm">14</span><span class="ball red sm">21</span><span class="ball red sm">22</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">16</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥747.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">112 注<small>¥19.34 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26094</td>
+          <td class="date">2026-08-16</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">13</span><span class="ball red sm">15</span><span class="ball red sm">17</span><span class="ball red sm">24</span><span class="ball red sm">25</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">142 注<small>¥21.09 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26093</td>
+          <td class="date">2026-08-13</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">08</span><span class="ball red sm">15</span><span class="ball red sm">20</span><span class="ball red sm">21</span><span class="ball red sm">24</span><span class="ball-sep"></span><span class="ball blue sm">09</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥658.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">109 注<small>¥14.51 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26092</td>
+          <td class="date">2026-08-11</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">09</span><span class="ball red sm">11</span><span class="ball red sm">12</span><span class="ball red sm">25</span><span class="ball red sm">30</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">12 注<small>¥646.6 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">79 注<small>¥27.84 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26091</td>
+          <td class="date">2026-08-09</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">13</span><span class="ball red sm">14</span><span class="ball red sm">16</span><span class="ball red sm">20</span><span class="ball red sm">24</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">79 注<small>¥32.87 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26090</td>
+          <td class="date">2026-08-06</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">04</span><span class="ball red sm">15</span><span class="ball red sm">23</span><span class="ball red sm">25</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">86 注<small>¥33.25 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26089</td>
+          <td class="date">2026-08-04</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">18</span><span class="ball red sm">23</span><span class="ball red sm">24</span><span class="ball red sm">27</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">88 注<small>¥29.31 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26088</td>
+          <td class="date">2026-08-02</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">07</span><span class="ball red sm">11</span><span class="ball red sm">18</span><span class="ball red sm">22</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">34 注<small>¥294.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">506 注<small>¥4.50 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26087</td>
+          <td class="date">2026-07-30</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">06</span><span class="ball red sm">10</span><span class="ball red sm">18</span><span class="ball red sm">23</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥729.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">108 注<small>¥21.27 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26086</td>
+          <td class="date">2026-07-28</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">05</span><span class="ball red sm">14</span><span class="ball red sm">25</span><span class="ball red sm">30</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥750.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">195 注<small>¥11.23 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26085</td>
+          <td class="date">2026-07-26</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">09</span><span class="ball red sm">13</span><span class="ball red sm">17</span><span class="ball red sm">24</span><span class="ball red sm">28</span><span class="ball-sep"></span><span class="ball blue sm">15</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">17 注<small>¥588.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">326 注<small>¥7.11 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26084</td>
+          <td class="date">2026-07-23</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">05</span><span class="ball red sm">06</span><span class="ball red sm">10</span><span class="ball red sm">12</span><span class="ball red sm">16</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">10 注<small>¥681.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">107 注<small>¥21.14 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26083</td>
+          <td class="date">2026-07-21</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">14</span><span class="ball red sm">15</span><span class="ball red sm">23</span><span class="ball red sm">28</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖"><span class="void">空开</span></td>
+          <td class="prize-col prize-2" data-label="二等奖">111 注<small>¥21.42 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26082</td>
+          <td class="date">2026-07-19</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">07</span><span class="ball red sm">10</span><span class="ball red sm">14</span><span class="ball red sm">21</span><span class="ball red sm">28</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">10 注<small>¥710.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">215 注<small>¥12.24 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26081</td>
+          <td class="date">2026-07-16</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">10</span><span class="ball red sm">12</span><span class="ball red sm">15</span><span class="ball red sm">24</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥808.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">137 注<small>¥14.06 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26080</td>
+          <td class="date">2026-07-14</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">05</span><span class="ball red sm">11</span><span class="ball red sm">19</span><span class="ball red sm">27</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥758.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">132 注<small>¥19.55 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26079</td>
+          <td class="date">2026-07-12</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">11</span><span class="ball red sm">17</span><span class="ball red sm">22</span><span class="ball red sm">24</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">1 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">109 注<small>¥28.08 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26078</td>
+          <td class="date">2026-07-09</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">11</span><span class="ball red sm">14</span><span class="ball red sm">16</span><span class="ball red sm">27</span><span class="ball red sm">28</span><span class="ball-sep"></span><span class="ball blue sm">06</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">15 注<small>¥598.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">176 注<small>¥10.47 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26077</td>
+          <td class="date">2026-07-07</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">04</span><span class="ball red sm">05</span><span class="ball red sm">14</span><span class="ball red sm">18</span><span class="ball red sm">25</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥851.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">114 注<small>¥23.14 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26076</td>
+          <td class="date">2026-07-05</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">03</span><span class="ball red sm">19</span><span class="ball red sm">20</span><span class="ball red sm">24</span><span class="ball red sm">25</span><span class="ball-sep"></span><span class="ball blue sm">07</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥735.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">150 注<small>¥11.78 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26075</td>
+          <td class="date">2026-07-02</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">08</span><span class="ball red sm">12</span><span class="ball red sm">18</span><span class="ball red sm">21</span><span class="ball red sm">24</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥784.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">102 注<small>¥55.69 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26074</td>
+          <td class="date">2026-06-30</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">23</span><span class="ball red sm">24</span><span class="ball red sm">26</span><span class="ball red sm">28</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥827.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">98 注<small>¥53.52 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26073</td>
+          <td class="date">2026-06-28</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">09</span><span class="ball red sm">10</span><span class="ball red sm">13</span><span class="ball red sm">16</span><span class="ball red sm">19</span><span class="ball red sm">21</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">10 注<small>¥611.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">136 注<small>¥32.69 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26072</td>
+          <td class="date">2026-06-25</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">08</span><span class="ball red sm">12</span><span class="ball red sm">15</span><span class="ball red sm">17</span><span class="ball red sm">21</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥828.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">143 注<small>¥36.78 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26071</td>
+          <td class="date">2026-06-23</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">08</span><span class="ball red sm">19</span><span class="ball red sm">25</span><span class="ball red sm">31</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥586.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">121 注<small>¥22.95 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26070</td>
+          <td class="date">2026-06-21</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">06</span><span class="ball red sm">08</span><span class="ball red sm">14</span><span class="ball red sm">26</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">11 注<small>¥581.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">216 注<small>¥16.53 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26069</td>
+          <td class="date">2026-06-18</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">12</span><span class="ball red sm">14</span><span class="ball red sm">16</span><span class="ball red sm">17</span><span class="ball red sm">18</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">22 注<small>¥454.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">955 注<small>¥1.97 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26068</td>
+          <td class="date">2026-06-16</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">05</span><span class="ball red sm">16</span><span class="ball red sm">18</span><span class="ball red sm">29</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">14 注<small>¥564.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">123 注<small>¥29.57 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26067</td>
+          <td class="date">2026-06-14</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">19</span><span class="ball red sm">27</span><span class="ball red sm">29</span><span class="ball red sm">30</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">13</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">89 注<small>¥74.75 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26066</td>
+          <td class="date">2026-06-11</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">11</span><span class="ball red sm">21</span><span class="ball red sm">23</span><span class="ball red sm">24</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">16</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥672.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">126 注<small>¥38.41 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26065</td>
+          <td class="date">2026-06-09</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">08</span><span class="ball red sm">16</span><span class="ball red sm">24</span><span class="ball red sm">30</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥694.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">190 注<small>¥28.66 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26064</td>
+          <td class="date">2026-06-07</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">09</span><span class="ball red sm">15</span><span class="ball red sm">18</span><span class="ball red sm">29</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">15</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">15 注<small>¥602.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">168 注<small>¥36.48 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26063</td>
+          <td class="date">2026-06-04</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">08</span><span class="ball red sm">25</span><span class="ball red sm">28</span><span class="ball red sm">30</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">20 注<small>¥500.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">117 注<small>¥23.41 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26062</td>
+          <td class="date">2026-06-02</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">04</span><span class="ball red sm">07</span><span class="ball red sm">14</span><span class="ball red sm">28</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">09</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">30 注<small>¥333.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">139 注<small>¥0.60 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26061</td>
+          <td class="date">2026-05-31</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">04</span><span class="ball red sm">05</span><span class="ball red sm">15</span><span class="ball red sm">23</span><span class="ball red sm">28</span><span class="ball-sep"></span><span class="ball blue sm">07</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥613.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">135 注<small>¥26.80 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26060</td>
+          <td class="date">2026-05-28</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">09</span><span class="ball red sm">10</span><span class="ball red sm">16</span><span class="ball red sm">22</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">18 注<small>¥550.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">226 注<small>¥15.99 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26059</td>
+          <td class="date">2026-05-26</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">08</span><span class="ball red sm">16</span><span class="ball red sm">26</span><span class="ball red sm">28</span><span class="ball red sm">29</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">15</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">138 注<small>¥44.11 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26058</td>
+          <td class="date">2026-05-24</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">04</span><span class="ball red sm">07</span><span class="ball red sm">21</span><span class="ball red sm">29</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">9 注<small>¥650.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">154 注<small>¥35.17 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26057</td>
+          <td class="date">2026-05-21</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">10</span><span class="ball red sm">22</span><span class="ball red sm">24</span><span class="ball red sm">28</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">07</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥692.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">109 注<small>¥42.29 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26056</td>
+          <td class="date">2026-05-19</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">10</span><span class="ball red sm">19</span><span class="ball red sm">21</span><span class="ball red sm">22</span><span class="ball red sm">31</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">2 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">86 注<small>¥58.90 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26055</td>
+          <td class="date">2026-05-17</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">11</span><span class="ball red sm">24</span><span class="ball red sm">25</span><span class="ball red sm">32</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">13</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">155 注<small>¥39.29 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26054</td>
+          <td class="date">2026-05-14</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">13</span><span class="ball red sm">20</span><span class="ball red sm">25</span><span class="ball red sm">29</span><span class="ball red sm">30</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥842.1 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">67 注<small>¥102.12 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26053</td>
+          <td class="date">2026-05-12</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">02</span><span class="ball red sm">03</span><span class="ball red sm">08</span><span class="ball red sm">13</span><span class="ball red sm">14</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥700.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">136 注<small>¥35.34 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26052</td>
+          <td class="date">2026-05-10</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">03</span><span class="ball red sm">11</span><span class="ball red sm">22</span><span class="ball red sm">26</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">24 注<small>¥416.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">257 注<small>¥10.31 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26051</td>
+          <td class="date">2026-05-07</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">09</span><span class="ball red sm">14</span><span class="ball red sm">15</span><span class="ball red sm">16</span><span class="ball red sm">29</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">14 注<small>¥572.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">189 注<small>¥21.58 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26050</td>
+          <td class="date">2026-05-05</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">09</span><span class="ball red sm">25</span><span class="ball red sm">27</span><span class="ball red sm">28</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥722.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">87 注<small>¥40.83 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26049</td>
+          <td class="date">2026-05-03</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">04</span><span class="ball red sm">14</span><span class="ball red sm">15</span><span class="ball red sm">18</span><span class="ball red sm">20</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥694.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">112 注<small>¥41.61 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26048</td>
+          <td class="date">2026-04-30</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">09</span><span class="ball red sm">15</span><span class="ball red sm">18</span><span class="ball red sm">24</span><span class="ball red sm">28</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖"><span class="void">空开</span></td>
+          <td class="prize-col prize-2" data-label="二等奖">128 注<small>¥47.35 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26047</td>
+          <td class="date">2026-04-28</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">16</span><span class="ball red sm">21</span><span class="ball red sm">24</span><span class="ball red sm">27</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">07</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥656.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">269 注<small>¥13.96 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26046</td>
+          <td class="date">2026-04-26</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">09</span><span class="ball red sm">10</span><span class="ball red sm">24</span><span class="ball red sm">31</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">16</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥850.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">114 注<small>¥61.40 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26045</td>
+          <td class="date">2026-04-23</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">11</span><span class="ball red sm">15</span><span class="ball red sm">17</span><span class="ball red sm">24</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">15</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">12 注<small>¥621.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">131 注<small>¥44.49 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26044</td>
+          <td class="date">2026-04-21</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">14</span><span class="ball red sm">17</span><span class="ball red sm">18</span><span class="ball red sm">22</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥729.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">114 注<small>¥48.39 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26043</td>
+          <td class="date">2026-04-19</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">09</span><span class="ball red sm">14</span><span class="ball red sm">16</span><span class="ball red sm">25</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">16</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">16 注<small>¥536.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">262 注<small>¥8.91 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26042</td>
+          <td class="date">2026-04-16</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">07</span><span class="ball red sm">12</span><span class="ball red sm">19</span><span class="ball red sm">24</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">14 注<small>¥570.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">350 注<small>¥11.31 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26041</td>
+          <td class="date">2026-04-14</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">08</span><span class="ball red sm">10</span><span class="ball red sm">17</span><span class="ball red sm">19</span><span class="ball red sm">24</span><span class="ball-sep"></span><span class="ball blue sm">13</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">14 注<small>¥576.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">171 注<small>¥24.95 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26040</td>
+          <td class="date">2026-04-12</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">04</span><span class="ball red sm">14</span><span class="ball red sm">22</span><span class="ball red sm">23</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">13 注<small>¥607.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">222 注<small>¥25.07 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26039</td>
+          <td class="date">2026-04-09</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">08</span><span class="ball red sm">17</span><span class="ball red sm">18</span><span class="ball red sm">21</span><span class="ball red sm">25</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">1 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">173 注<small>¥25.76 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26038</td>
+          <td class="date">2026-04-07</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">02</span><span class="ball red sm">13</span><span class="ball red sm">23</span><span class="ball red sm">25</span><span class="ball red sm">27</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥620.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">139 注<small>¥27.69 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26037</td>
+          <td class="date">2026-04-05</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">11</span><span class="ball red sm">22</span><span class="ball red sm">27</span><span class="ball red sm">29</span><span class="ball red sm">31</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">72 注<small>¥138.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">171 注<small>¥23.53 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26036</td>
+          <td class="date">2026-04-02</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">10</span><span class="ball red sm">12</span><span class="ball red sm">15</span><span class="ball red sm">22</span><span class="ball red sm">28</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">9 注<small>¥568.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">177 注<small>¥13.93 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26035</td>
+          <td class="date">2026-03-31</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">06</span><span class="ball red sm">12</span><span class="ball red sm">24</span><span class="ball red sm">25</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥715.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">268 注<small>¥19.29 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26034</td>
+          <td class="date">2026-03-29</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">03</span><span class="ball red sm">07</span><span class="ball red sm">13</span><span class="ball red sm">22</span><span class="ball red sm">23</span><span class="ball-sep"></span><span class="ball blue sm">07</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">13 注<small>¥565.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">183 注<small>¥18.56 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26033</td>
+          <td class="date">2026-03-26</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">06</span><span class="ball red sm">13</span><span class="ball red sm">21</span><span class="ball red sm">28</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">06</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">15 注<small>¥561.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">161 注<small>¥23.08 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26032</td>
+          <td class="date">2026-03-24</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">03</span><span class="ball red sm">11</span><span class="ball red sm">18</span><span class="ball red sm">31</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥733.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">120 注<small>¥46.61 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26031</td>
+          <td class="date">2026-03-22</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">10</span><span class="ball red sm">12</span><span class="ball red sm">13</span><span class="ball red sm">18</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">10 注<small>¥540.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">99 注<small>¥16.52 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26030</td>
+          <td class="date">2026-03-19</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">10</span><span class="ball red sm">11</span><span class="ball red sm">14</span><span class="ball red sm">19</span><span class="ball red sm">22</span><span class="ball red sm">24</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥757.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">86 注<small>¥59.85 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26029</td>
+          <td class="date">2026-03-17</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">19</span><span class="ball red sm">22</span><span class="ball red sm">23</span><span class="ball red sm">28</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">05</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥723.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">106 注<small>¥33.80 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26028</td>
+          <td class="date">2026-03-15</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">06</span><span class="ball red sm">09</span><span class="ball red sm">17</span><span class="ball red sm">25</span><span class="ball red sm">28</span><span class="ball-sep"></span><span class="ball blue sm">15</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥775.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">251 注<small>¥21.97 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26027</td>
+          <td class="date">2026-03-12</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">13</span><span class="ball red sm">17</span><span class="ball red sm">18</span><span class="ball red sm">25</span><span class="ball red sm">26</span><span class="ball-sep"></span><span class="ball blue sm">13</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">23 注<small>¥434.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">131 注<small>¥30.10 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26026</td>
+          <td class="date">2026-03-10</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">09</span><span class="ball red sm">16</span><span class="ball red sm">22</span><span class="ball red sm">25</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">03</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥611.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">168 注<small>¥18.66 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26025</td>
+          <td class="date">2026-03-08</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">03</span><span class="ball red sm">15</span><span class="ball red sm">20</span><span class="ball red sm">23</span><span class="ball red sm">24</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥664.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">184 注<small>¥24.95 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26024</td>
+          <td class="date">2026-03-05</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">02</span><span class="ball red sm">13</span><span class="ball red sm">21</span><span class="ball red sm">23</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">14</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">2 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">79 注<small>¥84.32 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26023</td>
+          <td class="date">2026-03-03</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">03</span><span class="ball red sm">08</span><span class="ball red sm">10</span><span class="ball red sm">23</span><span class="ball red sm">29</span><span class="ball-sep"></span><span class="ball blue sm">06</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">12 注<small>¥561.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">133 注<small>¥22.12 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26022</td>
+          <td class="date">2026-03-01</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">15</span><span class="ball red sm">18</span><span class="ball red sm">23</span><span class="ball red sm">25</span><span class="ball red sm">28</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">11</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥636.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">152 注<small>¥21.58 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26021</td>
+          <td class="date">2026-02-26</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">13</span><span class="ball red sm">25</span><span class="ball red sm">26</span><span class="ball red sm">30</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥707.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">113 注<small>¥44.10 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26020</td>
+          <td class="date">2026-02-24</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">13</span><span class="ball red sm">14</span><span class="ball red sm">21</span><span class="ball red sm">24</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">2 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">64 注<small>¥99.41 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26019</td>
+          <td class="date">2026-02-12</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">08</span><span class="ball red sm">16</span><span class="ball red sm">17</span><span class="ball red sm">18</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥667.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">220 注<small>¥21.30 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26018</td>
+          <td class="date">2026-02-10</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">11</span><span class="ball red sm">15</span><span class="ball red sm">17</span><span class="ball red sm">22</span><span class="ball red sm">25</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">07</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥557.8 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">82 注<small>¥16.91 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26017</td>
+          <td class="date">2026-02-08</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">03</span><span class="ball red sm">05</span><span class="ball red sm">18</span><span class="ball red sm">29</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥693.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">130 注<small>¥35.72 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26016</td>
+          <td class="date">2026-02-05</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">05</span><span class="ball red sm">09</span><span class="ball red sm">10</span><span class="ball red sm">27</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">13</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥568.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">247 注<small>¥8.90 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26015</td>
+          <td class="date">2026-02-03</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">10</span><span class="ball red sm">13</span><span class="ball red sm">22</span><span class="ball red sm">27</span><span class="ball red sm">31</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥758.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">148 注<small>¥34.87 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26014</td>
+          <td class="date">2026-02-01</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">07</span><span class="ball red sm">13</span><span class="ball red sm">19</span><span class="ball red sm">22</span><span class="ball red sm">26</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">17 注<small>¥588.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">201 注<small>¥29.96 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26013</td>
+          <td class="date">2026-01-29</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">09</span><span class="ball red sm">12</span><span class="ball red sm">13</span><span class="ball red sm">16</span><span class="ball red sm">20</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">5 注<small>¥943.3 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">103 注<small>¥26.90 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26012</td>
+          <td class="date">2026-01-27</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">05</span><span class="ball red sm">07</span><span class="ball red sm">16</span><span class="ball red sm">20</span><span class="ball red sm">24</span><span class="ball-sep"></span><span class="ball blue sm">08</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">8 注<small>¥679.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">65 注<small>¥27.68 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26011</td>
+          <td class="date">2026-01-25</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">03</span><span class="ball red sm">04</span><span class="ball red sm">20</span><span class="ball red sm">31</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">04</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">77 注<small>¥38.89 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26010</td>
+          <td class="date">2026-01-22</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">04</span><span class="ball red sm">09</span><span class="ball red sm">10</span><span class="ball red sm">15</span><span class="ball red sm">19</span><span class="ball red sm">26</span><span class="ball-sep"></span><span class="ball blue sm">12</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">19 注<small>¥570.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">223 注<small>¥7.48 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26009</td>
+          <td class="date">2026-01-20</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">06</span><span class="ball red sm">13</span><span class="ball red sm">19</span><span class="ball red sm">23</span><span class="ball red sm">25</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">9 注<small>¥691.2 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">276 注<small>¥7.79 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26008</td>
+          <td class="date">2026-01-18</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">06</span><span class="ball red sm">09</span><span class="ball red sm">16</span><span class="ball red sm">27</span><span class="ball red sm">31</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">6 注<small>¥872.5 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">107 注<small>¥26.11 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26007</td>
+          <td class="date">2026-01-15</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">09</span><span class="ball red sm">13</span><span class="ball red sm">19</span><span class="ball red sm">27</span><span class="ball red sm">29</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">01</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">7 注<small>¥734.9 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">149 注<small>¥13.80 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26006</td>
+          <td class="date">2026-01-13</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">06</span><span class="ball red sm">22</span><span class="ball red sm">23</span><span class="ball red sm">24</span><span class="ball red sm">28</span><span class="ball-sep"></span><span class="ball blue sm">15</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">2 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">147 注<small>¥17.85 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26005</td>
+          <td class="date">2026-01-11</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">20</span><span class="ball red sm">22</span><span class="ball red sm">27</span><span class="ball red sm">30</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">66 注<small>¥40.03 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26004</td>
+          <td class="date">2026-01-08</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">03</span><span class="ball red sm">07</span><span class="ball red sm">08</span><span class="ball red sm">09</span><span class="ball red sm">18</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">10</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥870.4 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">128 注<small>¥14.47 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26003</td>
+          <td class="date">2026-01-06</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">05</span><span class="ball red sm">06</span><span class="ball red sm">09</span><span class="ball red sm">21</span><span class="ball red sm">28</span><span class="ball red sm">30</span><span class="ball-sep"></span><span class="ball blue sm">16</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">3 注<small>¥1,000.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">130 注<small>¥19.02 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26002</td>
+          <td class="date">2026-01-04</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">01</span><span class="ball red sm">05</span><span class="ball red sm">07</span><span class="ball red sm">18</span><span class="ball red sm">30</span><span class="ball red sm">32</span><span class="ball-sep"></span><span class="ball blue sm">02</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">12 注<small>¥679.7 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">119 注<small>¥22.65 万</small></td>
+        </tr>
+        <tr>
+          <td class="num issue">26001</td>
+          <td class="date">2026-01-01</td>
+          <td class="balls-cell"><div class="mini-balls"><span class="ball red sm">02</span><span class="ball red sm">06</span><span class="ball red sm">11</span><span class="ball red sm">12</span><span class="ball red sm">13</span><span class="ball red sm">33</span><span class="ball-sep"></span><span class="ball blue sm">15</span></div></td>
+          <td class="prize-col prize-1" data-label="一等奖">4 注<small>¥952.0 万</small></td>
+          <td class="prize-col prize-2" data-label="二等奖">154 注<small>¥14.68 万</small></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <p class="sec-note">“空开”表示当期中出一等奖 0 注；单注奖金为对应期次的实际金额。数据由 500 彩票网历史开奖页面抓取整理。</p>
+  </section>
+
+  <!-- ===================== METHOD ===================== -->
+  <section id="s-method">
+    <div class="sec-head">
+      <h2><i>08</i>方法说明</h2>
+      <p>概率模型与生成口径</p>
+    </div>
+    <div class="method-grid">
+      <div class="method">
+        <h3>① 样本空间与概率</h3>
+        <p>红球从 33 个号码中无放回抽取 6 个，蓝球从 16 个号码中抽取 1 个：</p>
+        <div class="formula">|Ω| = C(33,6) × 16 = 1,107,568 × 16 = 17,721,088</div>
+        <p>一等奖对应唯一组合（6 红 + 1 蓝），故 P(一等奖) = 1 / 17,721,088 ≈ 0.0000056%。二等奖对应 15 个组合（蓝球取非开奖号），P = 15 / 17,721,088 ≈ 1 / 1,181,406。</p>
+      </div>
+      <div class="method">
+        <h3>② 挑战号码如何“算”出来</h3>
+        <p>在等概率模型下，每个组合的中奖概率完全相同，任何历史统计都无法让某个组合更容易中奖。因此本页按概率模型本身来选号：用操作系统密码学安全随机数完成一次“完整摇奖”——33 选 6 不放回 + 16 选 1，升序展示，生成后固定不变。</p>
+        <p>没有采用冷热加权、遗漏补号等策略——它们不会改变中奖概率，只会让组合偏离均匀分布。</p>
+      </div>
+      <div class="method">
+        <h3>③ 模拟与回测口径</h3>
+        <p>“模拟开奖”按同一概率模型独立抽号并与挑战票比对；“模拟 10 万次”统计同一注票在 10 万期独立开奖下的奖级频率，应与理论概率吻合。“回测”把该票代入 2026 年每期真实号码，浮动奖用当期实际单注奖金，固定奖按规则计。</p>
+        <p>每期开奖前由 <code>challenge_period.py</code> 生成下一期挑战票并写入账本，开奖后自动核验官方结果并刷新本页（每周二、四、日开奖）。</p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <b>理性购彩提示：</b>双色球开奖为相互独立的随机事件，每期号码不受历史影响；本页面所有统计、模拟与“挑战一注”仅用于概率科普与娱乐，不构成任何投注建议。单注期望回报长期低于投注金额（2026 年口径约 49%），请勿将本页号码用于实际投注或据此加大投入。
+    </div>
+  </section>
+
+  <footer>
+    <span>数据源：500 彩票网 · 双色球历史开奖 · 页面生成于 2026-12-29 23:45</span>
+    <span>娱乐用途 · 不代表预测 · 切勿据此投注</span>
+  </footer>
+</div>
+
+<script id="report-data" type="application/json">{"ticket": {"issue": "26151", "date": "2026-12-31", "reds": [1, 5, 9, 10, 15, 22], "blue": 11}, "floatAvg": {"first": 5692833.696291112, "second": 204519.15054361784}, "pAny": 0.06709452602458721, "probs": {"1": 5.642994380480476e-08, "2": 8.464491570720715e-07, "3": 9.141650896378372e-06, "4": 0.0004342284175779726, "5": 0.007757706524565535, "6": 0.05889254655244644}, "backtest": {"draws": 148, "cost": 296, "won": 70, "hits": 13, "roi": 0.23648648648648649}}</script>
+<script>
+(function(){
+  const S = JSON.parse(document.getElementById('report-data').textContent);
+  const TIER_NAME = {1:'一等奖',2:'二等奖',3:'三等奖',4:'四等奖',5:'五等奖',6:'六等奖'};
+  const FIXED = {3:3000,4:200,5:10,6:5};
+  const $ = id => document.getElementById(id);
+
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function money(n){ return '¥' + Math.round(n).toLocaleString('zh-CN'); }
+  function ballHTML(n, color, sm){
+    return '<span class="ball ' + color + (sm ? ' sm' : '') + '">' + pad2(n) + '</span>';
+  }
+  function drawOnce(){
+    const pool = Array.from({length:33}, (_,i)=>i+1);
+    const reds = [];
+    for(let i=0;i<6;i++){
+      const j = i + Math.floor(Math.random() * (33 - i));
+      const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+      reds.push(pool[i]);
+    }
+    reds.sort((a,b)=>a-b);
+    return {reds: reds, blue: 1 + Math.floor(Math.random() * 16)};
+  }
+  function tierOf(aRed, aBlue, wRed, wBlue){
+    const set = new Set(wRed);
+    let hit = 0;
+    for(const x of aRed){ if(set.has(x)) hit++; }
+    const blue = (aBlue === wBlue);
+    if(hit === 6 && blue) return 1;
+    if(hit === 6) return 2;
+    if(hit === 5 && blue) return 3;
+    if(hit === 5 || (hit === 4 && blue)) return 4;
+    if(hit === 4 || (hit === 3 && blue)) return 5;
+    if(blue) return 6;
+    return 0;
+  }
+  function prizeOf(tier, w){
+    if(tier === 1) return S.floatAvg.first;
+    if(tier === 2) return S.floatAvg.second;
+    return FIXED[tier] || 0;
+  }
+  function winnerBalls(w){
+    return w.reds.map(n => ballHTML(n,'red')).join('') +
+      '<span class="ball-sep"></span>' + ballHTML(w.blue,'blue');
+  }
+
+  let busy = false;
+
+  // ---- 模拟开奖 1 次 ----
+  $('btnSim').addEventListener('click', function(){
+    if(busy) return;
+    busy = true;
+    const out = $('simOut');
+    const w = drawOnce();
+    const t = tierOf(S.ticket.reds, S.ticket.blue, w.reds, w.blue);
+    let verdict;
+    if(t){
+      const prize = prizeOf(t, w);
+      verdict = '<div class="verdict win fade-up" style="animation-delay:.55s"><b>中得 ' + TIER_NAME[t] + '</b><span>' + money(prize) + '</span></div>';
+    } else {
+      verdict = '<div class="verdict lose fade-up" style="animation-delay:.55s"><b>未中奖</b><span>红球命中不足且蓝球未中，未达六等奖条件</span></div>';
+    }
+    let html = '<div class="sim-tag">模拟开奖结果 · 第 ' + S.ticket.issue + ' 期（随机模拟）</div>' +
+      '<div class="balls">' + winnerBalls(w) + '</div>' + verdict +
+      '<div class="sim-note">挑战票：红 ' + S.ticket.reds.map(pad2).join(' ') + ' + 蓝 ' + pad2(S.ticket.blue) + '；浮动奖按 2026 单注加权均值计。</div>';
+    out.innerHTML = html;
+    out.querySelectorAll('.ball').forEach(function(el, i){
+      el.classList.add('pop');
+      el.style.animationDelay = (i * 65) + 'ms';
+    });
+    setTimeout(function(){ busy = false; }, 850);
+  });
+
+  // ---- 模拟 10 万次 ----
+  $('btnMany').addEventListener('click', function(){
+    if(busy) return;
+    busy = true;
+    const btn = $('btnMany');
+    btn.disabled = true;
+    const out = $('simOut');
+    out.innerHTML = '<div class="sim-tag">正在模拟 100,000 期独立开奖…</div>';
+    setTimeout(function(){
+      const N = 100000;
+      const cnt = {0:0,1:0,2:0,3:0,4:0,5:0,6:0};
+      for(let k=0;k<N;k++){
+        const w = drawOnce();
+        cnt[tierOf(S.ticket.reds, S.ticket.blue, w.reds, w.blue)]++;
+      }
+      const exp = {}; let pAny = 0;
+      for(const k in S.probs){ pAny += S.probs[k]; }
+      let rows = '';
+      for(let t=1;t<=6;t++){
+        const c = cnt[t];
+        rows += '<tr><td>' + TIER_NAME[t] + '</td>' +
+          '<td class="num ' + (c ? 'has' : 'zero') + '">' + c.toLocaleString('zh-CN') + '</td>' +
+          '<td class="num">' + ((c / N) * 100).toFixed(5) + '%</td>' +
+          '<td class="num">' + ((S.probs[t]) * 100 < 0.001 ? ((S.probs[t]) * 100).toFixed(7) : ((S.probs[t]) * 100).toFixed(5)) + '%</td>' +
+          '<td class="num">' + (S.probs[t] * N).toFixed(2) + '</td></tr>';
+      }
+      rows += '<tr><td>未中奖</td><td class="num zero">' + cnt[0].toLocaleString('zh-CN') + '</td>' +
+        '<td class="num">' + ((cnt[0] / N) * 100).toFixed(4) + '%</td>' +
+        '<td class="num">' + ((1 - pAny) * 100).toFixed(4) + '%</td>' +
+        '<td class="num">' + ((1 - pAny) * N).toFixed(0) + '</td></tr>';
+      const topTier = [1,2,3,4,5,6].find(t => cnt[t] > 0) || 0;
+      const summary = topTier
+        ? '10 万次里最高中到 <b style="color:var(--gold2)">' + TIER_NAME[topTier] + '</b>（' + cnt[topTier] + ' 次）'
+        : '10 万次里没有中过三等奖及以上';
+      out.innerHTML = '<div class="sim-tag">模拟 100,000 期 · 同一注挑战票的奖级分布</div>' +
+        '<table class="sim-table"><thead><tr><th>奖级</th><th style="text-align:right">模拟次数</th><th style="text-align:right">模拟占比</th><th style="text-align:right">理论概率</th><th style="text-align:right">理论期望次数</th></tr></thead><tbody>' +
+        rows + '</tbody></table>' +
+        '<div class="sim-note">' + summary + '；一等奖共 ' + cnt[1] + ' 次（理论期望 ' + (S.probs[1] * N).toFixed(4) + ' 次）。</div>';
+      btn.disabled = false;
+      busy = false;
+    }, 40);
+  });
+
+  // ---- 倒计时 ----
+  const cd = $('countdown');
+  if(cd){
+    const target = new Date(S.ticket.date + 'T21:15:00+08:00').getTime();
+    function tick(){
+      const now = Date.now();
+      let d = target - now;
+      if(d <= 0){
+        cd.textContent = '已进入开奖时段，等待官方号码公布';
+        return;
+      }
+      const day = Math.floor(d / 86400000); d -= day * 86400000;
+      const hr = Math.floor(d / 3600000); d -= hr * 3600000;
+      const min = Math.floor(d / 60000); d -= min * 60000;
+      const sec = Math.floor(d / 1000);
+      cd.textContent = '约 ' + day + ' 天 ' + hr + ' 小时 ' + pad2(min) + ' 分 ' + pad2(sec) + ' 秒';
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+})();
+</script>
+</body>
+</html>
