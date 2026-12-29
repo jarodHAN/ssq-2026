@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+  <defs>
+    <radialGradient id="bg1" cx="12%" cy="0%" r="78%"><stop offset="0" stop-color="#be2430" stop-opacity=".55"/><stop offset=".62" stop-color="#be2430" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bg2" cx="95%" cy="8%" r="65%"><stop offset="0" stop-color="#f5c66b" stop-opacity=".22"/><stop offset=".6" stop-color="#f5c66b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bg3" cx="60%" cy="110%" r="62%"><stop offset="0" stop-color="#3f8cff" stop-opacity=".2"/><stop offset=".62" stop-color="#3f8cff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a8"/><stop offset=".55" stop-color="#f5c66b"/><stop offset="1" stop-color="#e7a844"/></linearGradient>
+    <radialGradient id="red" cx="32%" cy="26%" r="75%"><stop offset="0" stop-color="#ff9a83"/><stop offset=".56" stop-color="#e0232b"/><stop offset="1" stop-color="#8f0c14"/></radialGradient>
+    <radialGradient id="blue" cx="32%" cy="26%" r="75%"><stop offset="0" stop-color="#8fc4ff"/><stop offset=".56" stop-color="#2a6fe8"/><stop offset="1" stop-color="#123c98"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#07080c"/>
+  <rect width="800" height="800" fill="url(#bg1)"/>
+  <rect width="800" height="800" fill="url(#bg2)"/>
+  <rect width="800" height="800" fill="url(#bg3)"/>
+  <rect x="26" y="26" width="748" height="748" rx="34" fill="none" stroke="#f5c66b" stroke-opacity=".34"/>
+
+  <text x="80" y="96" font-size="17" font-weight="700" letter-spacing="4" fill="#f5c66b">CHINA WELFARE LOTTERY · SSQ 2026</text>
+  <text x="76" y="200" font-size="78" font-weight="800" fill="#f3eee4">双色球</text>
+  <text x="326" y="200" font-size="78" font-weight="800" fill="url(#gold)">2026</text>
+  <text x="80" y="252" font-size="31" font-weight="700" fill="#fff7e8">年度数据盘点 · 每期一注挑战</text>
+
+  <!-- balls -->
+  <g font-size="22" font-weight="800" fill="#fff" text-anchor="middle">
+    <circle cx="107" cy="349" r="28" fill="url(#red)"/><text x="107" y="357">01</text>
+    <circle cx="175" cy="349" r="28" fill="url(#red)"/><text x="175" y="357">05</text>
+    <circle cx="243" cy="349" r="28" fill="url(#red)"/><text x="243" y="357">09</text>
+    <circle cx="311" cy="349" r="28" fill="url(#red)"/><text x="311" y="357">10</text>
+    <circle cx="379" cy="349" r="28" fill="url(#red)"/><text x="379" y="357">15</text>
+    <circle cx="447" cy="349" r="28" fill="url(#red)"/><text x="447" y="357">22</text>
+    <rect x="487" y="332" width="2" height="34" fill="#fff" fill-opacity=".24"/>
+    <circle cx="533" cy="349" r="28" fill="url(#blue)"/><text x="533" y="357">11</text>
+  </g>
+
+  <!-- tags -->
+  <g font-size="19" fill="#e6dccb">
+    <rect x="78" y="406" width="199" height="40" rx="20" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".16"/>
+    <text x="97" y="433">6 个奖级 <tspan fill="#ffdf9e" font-weight="700">中奖概率</tspan></text>
+    <rect x="289" y="406" width="174" height="40" rx="20" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".16"/>
+    <text x="308" y="433"><tspan fill="#ffdf9e" font-weight="700">150</tspan> 期开奖号码</text>
+    <rect x="475" y="406" width="224" height="40" rx="20" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".16"/>
+    <text x="494" y="433">开奖前 <tspan fill="#ffdf9e" font-weight="700">1 注</tspan> 公开票</text>
+    <rect x="78" y="459" width="166" height="40" rx="20" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".16"/>
+    <text x="97" y="486">开奖后 <tspan fill="#ffdf9e" font-weight="700">逐期核验</tspan></text>
+  </g>
+
+  <!-- stat boxes -->
+  <g>
+    <rect x="78" y="548" width="203" height="90" rx="16" fill="#000" fill-opacity=".26" stroke="#fff" stroke-opacity=".12"/>
+    <text x="94" y="577" font-size="14" fill="#9aa1ae">一等奖概率</text>
+    <text x="94" y="612" font-size="25" font-weight="800" fill="#ffdf9e">1 / 17,721,088</text>
+    <rect x="295" y="548" width="200" height="90" rx="16" fill="#000" fill-opacity=".26" stroke="#fff" stroke-opacity=".12"/>
+    <text x="311" y="577" font-size="14" fill="#9aa1ae">任意奖级</text>
+    <text x="311" y="612" font-size="26" font-weight="800" fill="#ffdf9e">6.709%</text>
+    <rect x="509" y="548" width="207" height="90" rx="16" fill="#000" fill-opacity=".26" stroke="#fff" stroke-opacity=".12"/>
+    <text x="525" y="577" font-size="14" fill="#9aa1ae">单注期望回报</text>
+    <text x="525" y="612" font-size="26" font-weight="800" fill="#ffdf9e">¥0.98 / ¥2</text>
+  </g>
+
+  <line x1="78" y1="660" x2="722" y2="660" stroke="#fff" stroke-opacity=".14"/>
+  <text x="78" y="688" font-size="19" font-weight="600" fill="#d8cfc0">概率科普 · 数据盘点 · 随机挑战</text>
+  <text x="78" y="722" font-size="24" font-weight="700" fill="#f5c66b">仅供娱乐 · 不代表预测 · 切勿据此投注</text>
+  <text x="722" y="716" font-size="15" fill="#8f96a3" text-anchor="end">2026 年度版</text>
+</svg>

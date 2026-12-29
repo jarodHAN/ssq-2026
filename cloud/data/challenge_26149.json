@@ -1,0 +1,15 @@
+{
+  "target_issue": "26149",
+  "target_date": "2026-12-27",
+  "reds": [
+    6,
+    12,
+    16,
+    28,
+    29,
+    30
+  ],
+  "blue": 1,
+  "generated_at": "2026-12-25T00:17:30",
+  "method": "cryptographic RNG: 6 reds sampled without replacement from 1-33, 1 blue from 1-16"
+}

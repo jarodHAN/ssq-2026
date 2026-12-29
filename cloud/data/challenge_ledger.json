@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "issue": "26149",
+      "date": "2026-12-27",
+      "reds": [
+        6,
+        12,
+        16,
+        28,
+        29,
+        30
+      ],
+      "blue": 1,
+      "generated_at": "2026-12-25T00:17:30",
+      "method": "cryptographic RNG: 6 reds sampled without replacement from 1-33, 1 blue from 1-16",
+      "result": {
+        "reds": [
+          2,
+          6,
+          17,
+          19,
+          24,
+          27
+        ],
+        "blue": 12,
+        "hit_reds": 1,
+        "hit_blue": false,
+        "tier": 0,
+        "tier_name": "未中奖",
+        "prize": 0,
+        "checked_at": "2026-12-27 23:33:38"
+      }
+    },
+    {
+      "issue": "26150",
+      "date": "2026-12-29",
+      "reds": [
+        1,
+        2,
+        10,
+        13,
+        20,
+        23
+      ],
+      "blue": 3,
+      "generated_at": "2026-12-28T00:39:37",
+      "method": "secrets.SystemRandom: 6 reds sampled without replacement from 1-33, 1 blue from 1-16 (uniform, pre-draw, fixed)",
+      "result": {
+        "reds": [
+          5,
+          7,
+          15,
+          18,
+          27,
+          32
+        ],
+        "blue": 3,
+        "hit_reds": 0,
+        "hit_blue": true,
+        "tier": 6,
+        "tier_name": "六等奖",
+        "prize": 5,
+        "checked_at": "2026-12-29 23:34:21"
+      }
+    },
+    {
+      "issue": "26151",
+      "date": "2026-12-31",
+      "reds": [
+        1,
+        5,
+        9,
+        10,
+        15,
+        22
+      ],
+      "blue": 11,
+      "generated_at": "2026-12-29T23:34:21",
+      "method": "secrets.SystemRandom: 6 reds sampled without replacement from 1-33, 1 blue from 1-16 (uniform, pre-draw, fixed)",
+      "result": null
+    }
+  ]
+}
