@@ -96,7 +96,8 @@ git clone --depth 1 https://github.com/jarodHAN/ssq-2026.git ssq-2026 && cd ssq-
 ```
 cloud/
 ├── CLOUD_TASK.md             本说明
-├── challenge_period.py       cycle / ensure：核验上期 + 生成下期票 + 刷新报告
+├── challenge_period.py       cycle / ensure：核验上期 + 生成下期票 + 刷新报告 + 同步学习实验
+├── learn_lab.py              自我学习实验：预登记 5 专家 + Hedge 学习器，逐期评分并生成《自我学习观察.html》/learn.html
 ├── build_report_2026.py      年度报告生成器（读 data/raw_2026.json + data/challenge_ledger.json）
 ├── update_data.py            500 彩票网抓取/解析（curl 优先 + urllib 重试）
 ├── build_site.py             生成 site/index.html；--publish 用 GitHub Contents API 发布
@@ -106,6 +107,7 @@ cloud/
 │   ├── raw_2026.json         2026 年开奖记录（含销量、一二等奖注数/奖金）
 │   ├── challenge_ledger.json 每期挑战账本（票 + 核验结果；唯一事实来源）
 │   ├── ssq_data.json         150 期滚动统计兜底数据
+│   ├── learning_log.json     学习实验日志（预登记 + 逐期评分 + 权重）
 │   ├── challenge_26149.json / result_26149.json  首期兼容文件
 └── site/                     cover.svg / favicon.svg（index.html 由 build_site 生成）
 ```

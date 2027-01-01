@@ -79,6 +79,38 @@
       "blue": 11,
       "generated_at": "2026-12-29T23:34:21",
       "method": "secrets.SystemRandom: 6 reds sampled without replacement from 1-33, 1 blue from 1-16 (uniform, pre-draw, fixed)",
+      "result": {
+        "reds": [
+          5,
+          15,
+          16,
+          17,
+          22,
+          31
+        ],
+        "blue": 8,
+        "hit_reds": 3,
+        "hit_blue": false,
+        "tier": 0,
+        "tier_name": "未中奖",
+        "prize": 0,
+        "checked_at": "2026-12-31 23:18:23"
+      }
+    },
+    {
+      "issue": "27001",
+      "date": "2027-01-03",
+      "reds": [
+        7,
+        16,
+        20,
+        26,
+        28,
+        29
+      ],
+      "blue": 11,
+      "generated_at": "2026-12-31T23:18:23",
+      "method": "secrets.SystemRandom: 6 reds sampled without replacement from 1-33, 1 blue from 1-16 (uniform, pre-draw, fixed)",
       "result": null
     }
   ]

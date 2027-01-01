@@ -22,12 +22,15 @@ sys.path.insert(0, BASE)
 
 import update_data as u  # noqa: E402
 import build_report_2026 as br  # noqa: E402
+import learn_lab as lab  # noqa: E402
 
 DATA_DIR = os.path.join(BASE, 'data')
 LEDGER = os.path.join(DATA_DIR, 'challenge_ledger.json')
 LEGACY_TICKET = os.path.join(DATA_DIR, 'challenge_26149.json')
 LEGACY_RESULT = os.path.join(DATA_DIR, 'result_26149.json')
 RAW = os.path.join(DATA_DIR, 'raw_2026.json')
+LIVE_DRAWS = os.path.join(DATA_DIR, 'live_draws.json')
+LIVE_START = '2027-01-01'
 
 # 双色球开奖日：周二(1)、周四(3)、周日(6)，weekday 以周一为 0
 DRAW_WEEKDAYS = (1, 3, 6)
@@ -237,6 +240,11 @@ def cycle():
                     key=lambda r: int(r['issue']))
     if len(recs26) >= 100:
         _save_json(RAW, recs26)
+    # 同步 2027 起的实盘开奖（含一二等奖单注奖金），供学习实验评分使用
+    live = sorted((r for r in recs if str(r.get('date', '')) >= LIVE_START),
+                  key=lambda r: int(r['issue']))
+    if live:
+        _save_json(LIVE_DRAWS, live)
 
     by_issue = {r['issue']: r for r in recs}
     done = verify_pending(led, by_issue)
@@ -252,6 +260,11 @@ def cycle():
     save_ledger(led)
     br.main()
     print_summary(led)
+    try:
+        learn_log = lab.sync()
+        lab.print_summary(learn_log)
+    except Exception as e:  # 学习实验不应影响主流程
+        print('WARN 学习实验同步失败：%s' % e)
 
     pending = [e for e in led['entries'] if not e.get('result')]
     for e in pending:
@@ -273,6 +286,11 @@ def ensure():
         save_ledger(led)
         print_plan(new_entry)
         br.main()
+        try:
+            learn_log = lab.sync()
+            lab.print_summary(learn_log)
+        except Exception as e:
+            print('WARN 学习实验同步失败：%s' % e)
     else:
         pending = [e for e in led['entries'] if not e.get('result')]
         for e in pending:

@@ -1054,6 +1054,7 @@ HTML_TMPL = r'''<!DOCTYPE html>
     <a href="#s-heat">热度</a>
     <a href="#s-draws">开奖表</a>
     <a href="#s-method">方法</a>
+    <a href="learn.html">学习实验 →</a>
   </nav>
 
   <!-- ===================== HERO / GAME ===================== -->

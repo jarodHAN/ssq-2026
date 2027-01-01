@@ -18,11 +18,12 @@ import os, sys, json, base64, hashlib, shutil, subprocess, urllib.request, datet
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 import build_report_2026 as br  # noqa: E402
+import learn_lab as lab  # noqa: E402
 
 SITE = os.path.join(BASE, 'site')
 SITE_URL = 'https://jarodhan.github.io/ssq-2026/'
 OWNER, REPO, BRANCH = 'jarodHAN', 'ssq-2026', 'main'
-FILES = ['index.html', 'cover.svg', 'favicon.svg']
+FILES = ['index.html', 'learn.html', 'cover.svg', 'favicon.svg']
 
 
 def _git_credential():
@@ -105,10 +106,14 @@ def publish_git():
 
 def main():
     br.main()
+    lab.sync()  # 同步学习实验并写出 自我学习观察.html / learn.html / site/learn.html
     os.makedirs(SITE, exist_ok=True)
     dst = os.path.join(SITE, 'index.html')
     shutil.copyfile(br.OUT, dst)
     print('OK 站点入口已更新：%s（%d 字节）' % (dst, os.path.getsize(dst)))
+    lp = os.path.join(SITE, 'learn.html')
+    if os.path.exists(lp):
+        print('OK 学习观察页已更新：%s（%d 字节）' % (lp, os.path.getsize(lp)))
     if '--publish' in sys.argv:
         try:
             publish_api()
