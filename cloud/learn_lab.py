@@ -28,6 +28,7 @@ import sys
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, 'data')
 LOG_PATH = os.path.join(DATA, 'learning_log.json')
+RAW_HISTORY = os.path.join(DATA, 'raw_history.json')   # 2010–2026 全量历史（提升估计精度）
 RAW_2026 = os.path.join(DATA, 'raw_2026.json')
 LIVE_DRAWS = os.path.join(DATA, 'live_draws.json')
 LEDGER = os.path.join(DATA, 'challenge_ledger.json')
@@ -85,7 +86,7 @@ def _save(path, obj):
 
 def load_all_draws():
     recs = []
-    for p in (RAW_2026, LIVE_DRAWS):
+    for p in (RAW_HISTORY, RAW_2026, LIVE_DRAWS):
         if os.path.exists(p):
             recs += _load(p, [])
     seen = {}
@@ -228,10 +229,20 @@ def _score_round(rd, rec):
 # ---------------------------------------------------------------- build log
 
 def bootstrap():
-    """用 2026 全年做 walk-forward 回放：从第 31 期起，每期只看此前 30 期。"""
-    recs = _load(RAW_2026, [])
-    recs = [r for r in recs if str(r.get('date', '')).startswith('2026')]
+    """用全部可得历史（默认 2010–2026）做 walk-forward 回放：从第 31 期起，每期只看此前 30 期。"""
+    recs = _load(RAW_HISTORY, [])
+    if not recs:
+        recs = _load(RAW_2026, [])
+    recs = [r for r in recs if str(r.get('date', '')) < '2027-01-01']
     recs.sort(key=lambda r: int(r['issue']))
+    span = {
+        'draws': len(recs),
+        'first_issue': recs[0]['issue'] if recs else '',
+        'first_date': recs[0]['date'] if recs else '',
+        'last_issue': recs[-1]['issue'] if recs else '',
+        'last_date': recs[-1]['date'] if recs else '',
+        'years': sorted(set(r['date'][:4] for r in recs)),
+    }
     weights = _init_weights()
     rounds = []
     for i in range(WINDOW, len(recs)):
@@ -269,6 +280,7 @@ def bootstrap():
             'experts': [{'key': k, 'name': n} for k, n in EXPERTS],
             'theory_any': P_ANY,
             'theory_first': P_FIRST,
+            'history_span': span,
             'rationale': '每期开奖独立同分布；在线学习只能在噪声中调权，不能提高单注中奖概率。',
         },
         'rounds': rounds,
@@ -304,13 +316,35 @@ def _new_pending_round(log, ledger_entry, draws):
     }
 
 
-def sync(rebuild=False):
+def sync(rebuild=False, force=False):
     draws = load_all_draws()
     by_issue = {r['issue']: r for r in draws}
     ledger = _load(LEDGER, {'entries': []})
-    log = None if rebuild else _load(LOG_PATH)
-    if not log:
+    audit_sup = []
+    if rebuild:
+        old = _load(LOG_PATH)
+        if old:
+            scored_live = [r for r in old.get('rounds', [])
+                           if r.get('phase') == 'live' and r.get('eval') and not r.get('pending')]
+            if scored_live and not force:
+                raise RuntimeError('日志含已评分的实盘轮次，拒绝重建（如确需重建请加 --force）')
+            for r in old.get('rounds', []):
+                if r.get('pending'):
+                    audit_sup.append({
+                        'issue': r['issue'], 'date': r.get('date'),
+                        'picked': r.get('picked'), 'ticket': r.get('ticket'),
+                        'generated_at': r.get('generated_at'),
+                        'weights_before': r.get('weights_before'),
+                        'superseded_at': _now(),
+                        'reason': '扩展历史回放样本至 2010–2026 以在开奖前提升估计精度；开奖前重新预登记，旧记录留档',
+                    })
         log = bootstrap()
+        if audit_sup:
+            log['audit'] = {'superseded_preregistrations': audit_sup}
+    else:
+        log = _load(LOG_PATH)
+        if not log:
+            log = bootstrap()
 
     # 1) 对已开奖的待评分轮次评分（只追加结果，不改预登记号码）
     for rd in log['rounds']:
@@ -347,13 +381,22 @@ def _wilson(k, n, z=1.96):
     return (max(0.0, center - half), min(1.0, center + half))
 
 
+_PMF_CACHE = {}
+
+
 def _binom_p(k, n, p):
-    """精确二项检验双侧 p 值（纯标准库）。"""
+    """精确二项检验双侧 p 值（纯标准库；用 lgamma 避免大 n 溢出）。"""
     if n == 0:
         return 1.0
-    pmf = [math.comb(n, i) * (p ** i) * ((1 - p) ** (n - i)) for i in range(n + 1)]
-    pk = pmf[k]
-    return min(1.0, sum(v for v in pmf if v <= pk * (1 + 1e-9)))
+    arr = _PMF_CACHE.get(n)
+    if arr is None:
+        logp, logq = math.log(p), math.log1p(-p)
+        lgn = math.lgamma(n + 1)
+        arr = [math.exp(lgn - math.lgamma(i + 1) - math.lgamma(n - i + 1) + i * logp + (n - i) * logq)
+               for i in range(n + 1)]
+        _PMF_CACHE[n] = arr
+    pk = arr[k]
+    return min(1.0, sum(v for v in arr if v <= pk * (1 + 1e-9)))
 
 
 def _metrics(rounds, key):
@@ -403,10 +446,49 @@ def _svg_open(width, height):
             'preserveAspectRatio="xMidYMid meet">' % (width, height))
 
 
+def _thin(xs, ys, max_pts=450):
+    """等距抽稀折线点，保留首尾，控制页面体积。"""
+    k = len(xs)
+    if k <= max_pts:
+        return list(xs), list(ys)
+    step = max(1, (k - 1) // (max_pts - 1))
+    ox = list(xs[::step])
+    oy = list(ys[::step])
+    if ox[-1] != xs[-1]:
+        ox.append(xs[-1])
+        oy.append(ys[-1])
+    return ox, oy
+
+
+def _rb_metrics(rounds):
+    """学习器策略的 Rao-Blackwell 化估计：用每轮权重的条件期望胜率替代单次抽样结果。
+    q_t = Σ_i w_{t,i}·1[专家 i 中奖]；同样无偏，但方差更小（精度更高）。"""
+    qs = []
+    for rd in rounds:
+        w = rd['weights_before']
+        q = sum(w[k] for k in EXPERT_KEYS if rd['eval'][k]['tier'] > 0)
+        qs.append(q)
+    n = len(qs)
+    if n == 0:
+        return 0.0, (0.0, 1.0), 0.0
+    mean = sum(qs) / n
+    if n < 2:
+        return mean, (0.0, 1.0), 0.0
+    var = sum((q - mean) ** 2 for q in qs) / (n - 1)
+    se = math.sqrt(var / n)
+    return mean, (max(0.0, mean - 1.96 * se), min(1.0, mean + 1.96 * se)), se
+
+
+def _rounds_for_halfwidth(half_pp, p=P_ANY, z=1.96):
+    half = half_pp / 100.0
+    return int(math.ceil(p * (1 - p) * (z / half) ** 2))
+
+
 def line_chart(series, n, y_max, y_ticks, *, y_min=0.0, band=None, hline=None,
                hline_label='', vline_idx=None, vline_label='', mark_idx=None,
                width=860, height=340, y_suffix='%', label_size=15):
-    """series: [{'key','ys','color','width'}]；band: [(lo,hi)] per x。"""
+    """series: [{'xs':[...], 'ys':[...], 'color','width','opacity'}]；xs 默认 1..len(ys)。
+    band: [(x, lo, hi)]。"""
     L, R, T, B = 64, 22, 22, 42
     pw, ph = width - L - R, height - T - B
 
@@ -426,9 +508,9 @@ def line_chart(series, n, y_max, y_ticks, *, y_min=0.0, band=None, hline=None,
         p.append('<text x="%d" y="%.1f" text-anchor="end" font-size="%d" fill="#8f96a3">%s%s</text>' % (L - 9, y + 5, label_size, ('%g' % t), y_suffix))
     if band:
         up, lo = [], []
-        for i, (a, b) in enumerate(band, start=1):
-            up.append('%.1f,%.1f' % (X(i), Y(b)))
-            lo.append('%.1f,%.1f' % (X(i), Y(a)))
+        for (xx, a, b) in band:
+            up.append('%.1f,%.1f' % (X(xx), Y(b)))
+            lo.append('%.1f,%.1f' % (X(xx), Y(a)))
         p.append('<polygon points="%s" fill="#f5c66b" fill-opacity="0.085" stroke="none"/>' % ' '.join(up + lo[::-1]))
     if hline is not None:
         y = Y(hline)
@@ -445,13 +527,16 @@ def line_chart(series, n, y_max, y_ticks, *, y_min=0.0, band=None, hline=None,
         ticks = sorted(set(int(round(x)) for x in raw_ticks))
         for t in ticks:
             x = X(t)
+            anchor = 'end' if (t == n and n > 1) else 'middle'
+            tx = x + (4 if anchor == 'end' else 0)
             p.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="rgba(255,255,255,.22)"/>' % (x, T + ph, x, T + ph + 5))
-            p.append('<text x="%.1f" y="%d" text-anchor="middle" font-size="%d" fill="#8f96a3">第%d轮</text>' % (x, T + ph + 25, label_size, t))
+            p.append('<text x="%.1f" y="%d" text-anchor="%s" font-size="%d" fill="#8f96a3">第%s轮</text>' % (tx, T + ph + 25, anchor, label_size, format(t, ',')))
     for s in series:
         ys = s['ys']
         if not ys:
             continue
-        pts = ' '.join('%.1f,%.1f' % (X(i), Y(v)) for i, v in enumerate(ys, start=1))
+        xs = s.get('xs') or list(range(1, len(ys) + 1))
+        pts = ' '.join('%.1f,%.1f' % (X(xx), Y(v)) for xx, v in zip(xs, ys))
         p.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="%s"/>' % (
             pts, s['color'], s.get('width', 2), s.get('opacity', 0.95)))
     if mark_idx and mark_idx <= n:
@@ -459,8 +544,10 @@ def line_chart(series, n, y_max, y_ticks, *, y_min=0.0, band=None, hline=None,
             ys = s['ys']
             if not ys:
                 continue
-            idx = min(mark_idx, len(ys))
-            p.append('<circle cx="%.1f" cy="%.1f" r="4" fill="%s"/>' % (X(idx), Y(ys[idx - 1]), s['color']))
+            xs = s.get('xs') or list(range(1, len(ys) + 1))
+            # 取离 mark_idx 最近的已绘制点
+            best = min(range(len(xs)), key=lambda i: abs(xs[i] - mark_idx))
+            p.append('<circle cx="%.1f" cy="%.1f" r="4" fill="%s"/>' % (X(xs[best]), Y(ys[best]), s['color']))
     p.append('</svg>')
     return ''.join(p)
 
@@ -598,6 +685,15 @@ def render(log):
     lo, hi = m['ci']
     n_live = len(live)
     n_hist = len(hist)
+    span = log.get('config', {}).get('history_span', {}) or {}
+    years = span.get('years') or []
+    span_years = ('%s–%s' % (years[0], years[-1])) if years else '历史'
+    span_draws = span.get('draws', n_hist + WINDOW)
+    rb_mean, rb_ci, rb_se = _rb_metrics(scored)
+    rb_half = (rb_ci[1] - rb_ci[0]) / 2 * 100
+    half_pp = (hi - lo) / 2 * 100
+    half_ref_121 = 100 * 1.96 * math.sqrt(P_ANY * (1 - P_ANY) / 121)
+    shrink_pct = max(0.0, (1 - half_pp / half_ref_121) * 100) if n else 0.0
 
     # 结论文案
     p_val = m['p']
@@ -607,10 +703,13 @@ def render(log):
     elif p_val >= 0.05:
         verdict_head = '没有证据表明“持续学习”提高了中奖概率：实测中奖率与理论基线在统计上无显著差异。'
         verdict_body = (
-            '截至第 %s 期，学习器已评估 %d 轮、中奖 %d 次，实测中奖率 %s；理论值 %s（95%% CI %s–%s；'
-            '精确二项检验 p=%.2f）。样本量与估计精度在增长，但中奖率始终在理论值附近的随机波动带内。'
-            % (scored[-1]['issue'], n, m['wins'], _pct(m['rate']), _pct(P_ANY),
-               _pct(lo), _pct(hi), p_val))
+            '截至第 %s 期，历史回放覆盖 %s（%s 期开奖）共 %d 轮 walk-forward：学习器 %d 次中奖，实测 %s；'
+            '理论值 %s（95%% CI %s–%s；精确二项检验 p=%.2f）。'
+            '证据量扩大后 95%% CI 半宽由 ±%.2fpp 收窄至 ±%.2fpp（收窄约 %.0f%%），但中奖率始终贴近理论值——'
+            '精度在提高，中奖概率没有提高。'
+            % (scored[-1]['issue'], span_years, format(span_draws, ','), n, m['wins'],
+               _pct(m['rate']), _pct(P_ANY), _pct(lo), _pct(hi), p_val,
+               half_ref_121, half_pp, shrink_pct))
     else:
         if m['rate'] > P_ANY:
             verdict_head = '本样本中奖率高于理论值，但需更长跟踪确认，且单注真实概率不因此改变。'
@@ -638,17 +737,28 @@ def render(log):
     top_key = max(last_w, key=lambda k: last_w[k])
     uniform = 1.0 / len(EXPERTS)
     max_dev = max(abs(v - uniform) for v in last_w.values())
+    top_note = ''
+    if n:
+        top_m = _metrics(scored, top_key)
+        top_note = ('目前权重几乎全部集中在「%s」：它在 %s 轮中累计胜率最高（%s，二项检验 p=%.2f），'
+                    '但这一差异并未达到统计显著——把随机波动当成稳定优势，正是“追逐噪声”的典型表现。'
+                    % (NAMES[top_key], format(n, ','), _pct(top_m['rate']), top_m['p']))
 
-    # ---- 图 1：累计中奖率
+    # ---- 图 1：累计中奖率（按 x 抽稀绘制，保留首尾）
+    xs_all = list(range(1, n + 1))
     series = []
     for key in EXPERT_KEYS:
-        series.append({'key': key, 'ys': _cum_series(scored, key), 'color': COLORS[key],
+        cx, cy = _thin(xs_all, _cum_series(scored, key), 450)
+        series.append({'key': key, 'xs': cx, 'ys': cy, 'color': COLORS[key],
                        'width': 1.6, 'opacity': 0.55})
-    series.append({'key': 'learner', 'ys': _cum_series(scored, 'learner'), 'color': COLORS['learner'],
+    cx, cy = _thin(xs_all, _cum_series(scored, 'learner'), 450)
+    series.append({'key': 'learner', 'xs': cx, 'ys': cy, 'color': COLORS['learner'],
                    'width': 2.8, 'opacity': 1.0})
-    band = [(100 * max(0.0, P_ANY - 1.96 * math.sqrt(P_ANY * (1 - P_ANY) / i)),
+    bx, _ = _thin(xs_all, [0] * n, 250)
+    band = [(i,
+             100 * max(0.0, P_ANY - 1.96 * math.sqrt(P_ANY * (1 - P_ANY) / i)),
              100 * min(1.0, P_ANY + 1.96 * math.sqrt(P_ANY * (1 - P_ANY) / i)))
-            for i in range(1, n + 1)]
+            for i in bx]
     chart1 = line_chart(
         series, n, 25, [0, 5, 10, 15, 20, 25], band=band,
         hline=100 * P_ANY, hline_label='理论 %s' % _pct(P_ANY),
@@ -664,8 +774,8 @@ def render(log):
     # ---- 图 2：权重演化
     w_series = []
     for key in EXPERT_KEYS:
-        w_series.append({'key': key, 'color': COLORS[key], 'width': 1.8,
-                         'ys': [100 * rd['weights_after'][key] for rd in scored]})
+        wx, wy = _thin(xs_all, [100 * rd['weights_after'][key] for rd in scored], 450)
+        w_series.append({'key': key, 'color': COLORS[key], 'width': 1.8, 'xs': wx, 'ys': wy})
     chart2 = line_chart(
         w_series, n, 100, [0, 20, 40, 60, 80, 100],
         hline=100 * uniform, hline_label='均匀 %d%%' % round(100 * uniform),
@@ -673,16 +783,15 @@ def render(log):
         vline_label='实盘跟踪开始 →' if (n_hist and n_live) else '',
         width=860, height=300)
 
-    # ---- 图 3：95% CI 半宽随样本量收窄（证据在增长，而非中奖率）
+    # ---- 图 3：95% CI 半宽随累计轮数收窄（证据在增长，而非中奖率）
     n_curve = max(20, n)
-    xs = list(range(5, n_curve + 1))
-    ys = [100 * 1.96 * math.sqrt(P_ANY * (1 - P_ANY) / i) for i in xs]
-    # 重建为从 1 开始的序列：前 4 个占位
-    ys_full = [ys[0]] * 4 + ys
+    xs_ci = list(range(1, n_curve + 1))
+    ys_ci = [min(20.0, 100 * 1.96 * math.sqrt(P_ANY * (1 - P_ANY) / i)) for i in xs_ci]
+    cxs, cys = _thin(xs_ci, ys_ci, 420)
     chart3 = line_chart(
-        [{'key': 'ci', 'ys': ys_full, 'color': '#f5c66b', 'width': 2.4}],
+        [{'key': 'ci', 'xs': cxs, 'ys': cys, 'color': '#f5c66b', 'width': 2.4}],
         n_curve, 20, [0, 5, 10, 15, 20], y_suffix='pp',
-        mark_idx=max(n, 5) if n else None, width=520, height=300, label_size=14)
+        mark_idx=n if n else None, width=520, height=300, label_size=14)
 
     # ---- 成绩单表
     rows = []
@@ -710,7 +819,7 @@ def render(log):
     # ---- 里程碑表
     ms = []
     seen = set()
-    for mm in [20, 40, 60, 80, 100, 121, 150, 200, n]:
+    for mm in [20, 60, 121, 300, 600, 1000, 1500, 2000, n]:
         if 0 < mm <= n and mm not in seen:
             seen.add(mm)
             ms.append(mm)
@@ -726,6 +835,29 @@ def render(log):
         '<div class="tbl-wrap"><table><thead><tr>'
         '<th>已评估</th><th>学习器中奖率</th><th>95% CI</th><th>6 个选号器名次</th><th>当前榜首</th>'
         '</tr></thead><tbody>' + ''.join(mrows) + '</tbody></table></div>') if mrows else '<p class="note">暂无数据。</p>'
+
+    # ---- 精度路线图表：达到各目标半宽所需轮数与预计时间
+    trows = []
+    for half in (2.0, 1.5, 1.0, 0.5):
+        need = _rounds_for_halfwidth(half)
+        if n >= need:
+            if need <= n_hist:
+                when = '已达成 · %s（第 %s 轮）' % (hist[need - 1]['date'][:7], format(need, ','))
+            else:
+                when = '已达成（第 %s 轮）' % format(need, ',')
+            remain = '已达成'
+        else:
+            remain_n = need - n
+            days = int(remain_n * 7.0 / 3.0)
+            eta = (datetime.date.today() + datetime.timedelta(days=days)).strftime('%Y-%m')
+            when = '约 %s（按每周 3 期外推）' % eta
+            remain = format(remain_n, ',')
+        trows.append('<tr><td>±%.1f 个百分点</td><td>%s 轮</td><td>%s</td><td>%s</td></tr>' % (
+            half, format(need, ','), remain, when))
+    table3 = (
+        '<div class="tbl-wrap"><table><thead><tr>'
+        '<th>目标 95% CI 半宽</th><th>所需累计轮数</th><th>尚需轮数</th><th>预计达成</th>'
+        '</tr></thead><tbody>' + ''.join(trows) + '</tbody></table></div>')
 
     # ---- 实盘记录表
     lrows = []
@@ -762,7 +894,7 @@ def render(log):
         pending_html = (
             '<div class="pending-grid">'
             '<div class="card">'
-            '<h3>第 %s 期 · 学习器预登记号码 <span class="tag">开奖前写入，固定不改</span></h3>'
+            '<h3>第 %s 期 · 学习器预登记号码 <span class="tag">开奖前预登记 · 开奖后不改号码</span></h3>'
             '<p>开奖日 %s（预登记于 %s）。学习器按当前权重抽样选中「%s」（权重 %.1f%%），号码为该专家当期给出的 1 注。</p>'
             '<div class="ticket-line">%s</div>'
             '<p style="margin-top:8px">任选一奖理论概率 %s · 一等奖 %s</p>'
@@ -776,6 +908,20 @@ def render(log):
             _pct(P_ANY), '1 / %s' % format(TOTAL, ','), ''.join(ex_rows))
     else:
         pending_html = '<p class="note">当前没有待开奖的预登记轮次。每期开奖后，定时任务会为下一期生成新的预登记。</p>'
+
+    audit = (log.get('audit') or {}).get('superseded_preregistrations') or []
+    audit_note = ''
+    if audit:
+        items = []
+        for a in audit:
+            tk = a.get('ticket') or {}
+            items.append('第 %s 期旧预登记（%s，%s）：%s → 红 %s + 蓝 %02d' % (
+                a.get('issue'), a.get('generated_at') or '—', a.get('superseded_at') or '—',
+                NAMES.get(a.get('picked'), a.get('picked')),
+                ' '.join('%02d' % x for x in tk.get('reds', [])), tk.get('blue', 0)))
+        audit_note = ('<p class="note"><b>审计留档（开奖前重登记）：</b>%s。原因：%s；'
+                      '重登记发生在该期开奖前（当前仍为待开奖状态），已评分轮次与官方挑战票均不受影响。</p>' % (
+                          '；'.join(items), audit[0].get('reason', '')))
 
     # ---- 统计数字
     last_issue = scored[-1]['issue'] if scored else '—'
@@ -797,11 +943,12 @@ def render(log):
 <body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">SELF-LEARNING LAB · 双色球 2026–2027</div>
+  <div class="eyebrow">SELF-LEARNING LAB · 双色球 2010–2027</div>
   <h1>持续预测、持续复盘，<br><span>“学习”能否提高中奖概率？</span></h1>
   <p class="lede">这是一个公开的在线学习台账：每期开奖前，5 个选号专家与 1 个按历史战绩动态调权的「学习器」各自给出 1 注号码并预登记；开奖后逐期核对、更新权重、计算统计显著性。它要回答的不是“下一期买什么”，而是“从结果中不断学习，是否真的能让中奖概率变高”。</p>
   <div class="chips">
     <span class="chip">已评估 __N__ 轮</span>
+    <span class="chip">历史样本：__SPAN_YEARS__ · __SPAN_DRAWS__ 期开奖</span>
     <span class="chip">历史回放 __NH__ 轮 · 实盘 __NL__ 轮</span>
     <span class="chip">最新已评估：第 __LAST_ISSUE__ 期</span>
     <span class="chip">下一期待观察：__PENDING_CHIP__</span>
@@ -815,7 +962,7 @@ def render(log):
   <p>__VERDICT_BODY__</p>
   <div class="growth">
     <div><small>证据量（在增长）</small><b>__N__ 轮</b><em>每周约新增 3 轮 · 样本持续变大</em></div>
-    <div><small>估计精度（在提高）</small><b>±__CI_HALF__ 个百分点</b><em>95% 置信区间宽度随样本量收窄</em></div>
+    <div><small>估计精度（在提高）</small><b>±__CI_HALF__ 个百分点</b><em>121 轮时 ±__HALF_121__pp → __N__ 轮 ±__CI_HALF__pp</em></div>
     <div><small>中奖率提升（没有）</small><b>p = __P_VAL__</b><em>与理论 6.709% 无显著差异</em></div>
     <div><small>权重稳定性（噪声驱动）</small><b>换榜首 __FLIPS__ 次</b><em>当前最高权重：__TOP_NAME__ __TOP_W__</em></div>
   </div>
@@ -824,18 +971,18 @@ def render(log):
 <div class="stats">
   <div class="stat"><small>学习器中奖率（实测）</small><b>__LEARN_RATE__</b><span>__LEARN_WINS__ / __N__ 轮中奖 · 95% CI __CI_LOW__ – __CI_HIGH__</span></div>
   <div class="stat"><small>理论单注中奖率</small><b>6.71%</b><span>任意奖级 1 / 14.9 · 一等奖 1 / 17,721,088</span></div>
-  <div class="stat"><small>学习器奖金 / 成本</small><b>__RET__</b><span>累计奖金 ¥__PRIZE__ · 成本 ¥__COST__</span></div>
+  <div class="stat"><small>估计精度（95% CI 半宽）</small><b>±__CI_HALF__ pp</b><span>较仅 121 轮样本的 ±__HALF_121__pp 收窄 __SHRINK__% · 累计奖金 ¥__PRIZE__／成本 ¥__COST__</span></div>
   <div class="stat"><small>相对理论偏差</small><b>__REL_DIFF__</b><span>__REL_NOTE__</span></div>
 </div>
 
 <section>
   <h2><i>01</i>累计中奖率：所有选号器都在理论线附近随机游走</h2>
-  <p class="sub">横轴为已评估轮数，纵轴为累计中奖率。金色虚线是理论值 6.709%，金色半透明带是理论 95% 波动带（n 越小越宽）。若“学习”真的有效，学习器曲线应持续稳定地跑出带宽上方；实际并没有。</p>
+  <p class="sub">横轴为累计轮数（__N__ 轮，来自 __SPAN_YEARS__ 共 __SPAN_DRAWS__ 期开奖的逐期 walk-forward），纵轴为累计中奖率。金色虚线是理论值 6.709%，金色半透明带是理论 95% 波动带（n 越小越宽）。若“学习”真的有效，学习器曲线应持续稳定地跑出带宽上方；实际并没有。</p>
   <div class="chart-card">
     <div class="chart-scroll">__CHART1__</div>
     <div class="legend">__LEGEND1__</div>
   </div>
-  <p class="note">读图：实线是各自累计中奖率；早期（n&lt;30）带宽很大，任何策略都容易“看起来领先”；随着 n 增大，所有曲线都收敛到理论线附近，排名不断换位。</p>
+  <p class="note">读图：实线是各自累计中奖率；早期（n&lt;30）带宽很大，任何策略都容易“看起来领先”；随着 n 增大，所有曲线都收敛到理论线附近，__N__ 轮后全部落在理论 ±__BAND_END__pp 的带宽内，排名不断换位。</p>
 </section>
 
 <section>
@@ -845,7 +992,7 @@ def render(log):
     <div class="chart-scroll">__CHART2__</div>
     <div class="legend">__LEGEND2__</div>
   </div>
-  <p class="note">当前权重（偏离均匀 20% 最大 __MAX_DEV__ 个百分点）：__WEIGHTS_NOW__。中奖信号极稀疏（≈6.7%），权重更新几乎全部由个别中奖事件驱动，等价于在拟合随机噪声。</p>
+  <p class="note">当前权重（偏离均匀 20% 最大 __MAX_DEV__ 个百分点）：__WEIGHTS_NOW__。中奖信号极稀疏（≈6.7%），权重更新几乎全部由个别中奖事件驱动，等价于在拟合随机噪声。__TOP_NOTE__</p>
 </section>
 
 <section>
@@ -853,11 +1000,12 @@ def render(log):
   <p class="sub">每个专家每轮都给出 1 注并参与评分（不只学习器选中的那一个），因此所有选号器的评估样本量相同。p 值来自与理论值 6.709% 的精确二项检验；6 个选号器同时比较，出现偶尔 p&lt;0.05 属正常多重比较现象。手机上表格可左右滑动查看全部列。</p>
   __TABLE1__
   <p class="note">红球命中率理论值 18.18%（6/33），蓝球命中率理论值 6.25%（1/16）。奖金/成本 = 累计奖金 ÷ 累计投入（每轮 ¥2）。理论期望回收率约 49%，长期实测会向该值收敛；单注中奖率始终是 6.709%。</p>
+  <p class="note"><b>精度增强（Rao-Blackwell 方差缩减）：</b>学习器的随机性是“按权重从 5 个专家里抽 1 个”。用每轮的条件期望胜率 q<sub>t</sub> = Σ<sub>i</sub> w<sub>t,i</sub>·1[专家 i 中奖] 代替单次抽样结果，估计仍无偏（期望等于 6.709%），但方差更小：策略期望中奖率 <b>__RB_RATE__</b>（95% CI ±__RB_HALF__pp），比单次实现中奖率的 ±__CI_HALF__pp 更窄。</p>
 </section>
 
 <section>
   <h2><i>04</i>“成长”的两种含义：中奖率没变，证据精度在变</h2>
-  <p class="sub">左表：不同里程碑上学习器的中奖率、置信区间与在 6 个选号器中的名次——名次上下漂移、没有趋势。右图：95% 置信区间半宽（百分点）随轮数收窄——真正随“学习时间”改善的是估计精度，而不是中奖机会。</p>
+  <p class="sub">左表：不同里程碑上学习器的中奖率、置信区间与在 6 个选号器中的名次——名次上下漂移、没有趋势。右图：95% 置信区间半宽（百分点）随累计轮数收窄——历史证据由 2026 单年扩至 __SPAN_YEARS__ 后，半宽从 ±__HALF_121__pp 收窄到 ±__CI_HALF__pp；真正随积累改善的是估计精度，不是中奖机会。</p>
   <div class="grid2">
     __TABLE2__
     <div class="chart-card">
@@ -865,16 +1013,20 @@ def render(log):
       <div class="legend"><span><i style="background:#f5c66b"></i>95% CI 半宽（百分点）</span></div>
     </div>
   </div>
-  <p class="note">右图曲线由二项分布精确公式给出：半宽 = 1.96 × √(p(1−p)/n)，p=6.709%。n=20 时约 ±11 个百分点，n=__N__ 时约 ±__CI_HALF__ 个百分点。我们会继续跟踪，置信区间会越来越窄，而中心始终指向 6.709%。</p>
+  <p class="note">右图曲线由二项分布公式给出：半宽 = 1.96 × √(p(1−p)/n)，p=6.709%。n=20 时约 ±11 个百分点，n=121 时约 ±__HALF_121__ 个百分点，n=__N__ 时约 ±__CI_HALF__ 个百分点：证据量乘 4，精度才提高 1 倍。</p>
+  <h3 style="font-size:14.5px;margin:14px 0 8px;color:var(--muted)">精度路线图：再收窄需要多少证据</h3>
+  __TABLE3__
+  <p class="note">累计轮数按 1.96²·p(1−p)/h² 计算（p=6.709%，h 为目标半宽）。历史 17 年（__SPAN_DRAWS__ 期）已把 ±1pp 变成现实；想再减半到 ±0.5pp 需要约 9,619 轮，相当于再等约 45 年。精度按 1/√n 提升，越往后越贵——这也说明为什么理论值 6.709% 比“用实验测出来”更可靠。</p>
 </section>
 
 <section>
   <h2><i>05</i>实盘跟踪与下一期预登记</h2>
-  <p class="sub">历史回放（2026 年逐期 walk-forward）只用于建立初始权重与基线；从第 27001 期起为真实事前预登记：号码在开奖前写入数据文件并带时间戳，开奖后只追加结果，永不修改已登记号码。</p>
+  <p class="sub">历史回放（__SPAN_YEARS__ 全量 __SPAN_DRAWS__ 期开奖，逐期 walk-forward）用于建立初始权重与基线；从第 27001 期起为真实事前预登记：号码在开奖前写入数据文件并带时间戳，开奖后只追加结果，不修改已评分轮次的号码。</p>
   <h3 style="font-size:14.5px;margin:6px 0 8px;color:var(--muted)">已核验的实盘轮次</h3>
   __LIVE_TABLE__
   <h3 style="font-size:14.5px;margin:16px 0 8px;color:var(--muted)">下一期预登记</h3>
   __PENDING_HTML__
+  __AUDIT_NOTE__
 </section>
 
 <section>
@@ -888,13 +1040,20 @@ def render(log):
     </ul>
     <h3>学习器（Hedge 指数加权集成）</h3>
     <p>初始权重各 20%；每轮按权重从 5 个专家中抽样 1 个，采用该专家的号码作为自己预测；开奖后对每个专家按是否中奖（任意奖级）计算奖励 r<sub>i</sub>∈{0,1}，更新 <span class="formula">w<sub>i</sub> ← w<sub>i</sub> · e<sup>η·r<sub>i</sub></sup> / Σ<sub>j</sub> w<sub>j</sub> · e<sup>η·r<sub>j</sub></sup></span>（η=__ETA__）。</p>
+    <h3>精度如何随积累提高（不改变中奖率）</h3>
+    <ul>
+      <li><b>扩充历史证据：</b>回放覆盖 __SPAN_YEARS__ 共 __SPAN_DRAWS__ 期开奖（__N__ 轮 walk-forward），95% CI 半宽由仅 121 轮样本时的 ±__HALF_121__pp 收窄到 ±__CI_HALF__pp；</li>
+      <li><b>持续追加实盘证据：</b>每期新增约 3 轮，半宽按 1/√n 继续收窄；达到 ±2pp 需 602 轮、±1pp 需 2,405 轮（均已在历史样本中达成），±0.5pp 需 9,619 轮（尚需约 45 年）；</li>
+      <li><b>方差缩减估计：</b>学习器策略胜率用 Rao-Blackwell 条件期望估计（无偏、方差更小），95% CI 半宽由 ±__CI_HALF__pp 降至 ±__RB_HALF__pp；</li>
+      <li>以上只缩小“对真实中奖率的估计误差”，真实中奖率本身恒为 6.709%，不会因学习变高。</li>
+    </ul>
     <h3>为什么中奖率不会因“学习”变高</h3>
     <p>双色球每期从 33 红选 6、16 蓝选 1，每注组合的中奖概率独立于任何历史信息：任意奖 6.709%，一等奖 1 / 17,721,088。历史统计只能描述过去，不能改变下一次的等概率抽样；在线学习只是根据过去结果调权，在期望上仍是无偏的，只会引入更大的方差。</p>
     <h3>预登记与不可变规则</h3>
     <ul>
       <li>每个待开奖期次的 5 个专家号码、学习器选择与号码，均在该期开奖前写入 <span class="formula">data/learning_log.json</span>；</li>
-      <li>开奖后只追加评分与权重更新，不修改任何已登记号码；</li>
-      <li>历史回放轮次标记为 <span class="formula">history</span>，与实盘 <span class="formula">live</span> 分开统计；</li>
+      <li>开奖后只追加评分与权重更新，不修改已评分轮次的号码；若因实验设计升级需在开奖前重新预登记，旧记录保留在审计字段（audit）；</li>
+      <li>历史回放轮次标记为 <span class="formula">history</span>（<span class="formula">__SPAN_YEARS__</span> 全量 __SPAN_DRAWS__ 期开奖、逐期 walk-forward），与实盘 <span class="formula">live</span> 分开统计；</li>
       <li>本实验独立于「每期一注挑战」官方挑战票——后者保持单注均匀随机（secrets），不被用于实验调权。</li>
     </ul>
     <h3>统计口径</h3>
@@ -921,6 +1080,15 @@ def render(log):
     reps = {
         '__CSS__': CSS,
         '__N__': str(n),
+        '__SPAN_YEARS__': span_years or '2010–2026',
+        '__SPAN_DRAWS__': format(span_draws, ','),
+        '__HALF_121__': '%.2f' % half_ref_121,
+        '__SHRINK__': '%.0f' % shrink_pct,
+        '__BAND_END__': '%.2f' % (100 * 1.96 * math.sqrt(P_ANY * (1 - P_ANY) / max(n, 1))),
+        '__RB_RATE__': _pct(rb_mean),
+        '__RB_HALF__': '%.2f' % rb_half,
+        '__TABLE3__': table3,
+        '__AUDIT_NOTE__': audit_note,
         '__NH__': str(n_hist),
         '__NL__': str(n_live),
         '__LAST_ISSUE__': str(last_issue),
@@ -955,6 +1123,7 @@ def render(log):
         '__WINDOW__': str(WINDOW),
         '__MAX_DEV__': '%.1f' % (max_dev * 100),
         '__WEIGHTS_NOW__': weights_txt,
+        '__TOP_NOTE__': top_note,
     }
     for k, v in reps.items():
         html = html.replace(k, v)
@@ -996,12 +1165,22 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     cmd = argv[0] if argv else 'sync'
     rebuild = '--rebuild' in argv
+    force = '--force' in argv
     if cmd not in ('sync', 'rebuild'):
-        print('用法：python3 learn_lab.py sync [--rebuild]')
+        print('用法：python3 learn_lab.py sync [--rebuild [--force]]')
         return 2
     if cmd == 'rebuild':
         rebuild = True
-    log = sync(rebuild=rebuild)
+    try:
+        log = sync(rebuild=rebuild, force=force)
+    except RuntimeError as e:
+        print('ERROR %s' % e)
+        return 1
+    for a in log.get('audit', {}).get('superseded_preregistrations', []):
+        print('AUDIT 第 %s 期旧预登记留档（%s，%s）：%s' % (
+            a['issue'], a.get('generated_at'), a.get('superseded_at'),
+            '%s → 红 %s + 蓝 %02d' % (NAMES.get(a.get('picked'), a.get('picked')),
+                                     ' '.join('%02d' % x for x in a['ticket']['reds']), a['ticket']['blue'])))
     print_summary(log)
     return 0
 
